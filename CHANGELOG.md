@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.17
+
+### Changed
+
+- Upgrade the jEAP Spring Boot parent from 41.42.0 to 41.44.0
+- Remove the Spring Boot 4.1.3, Spring Framework 7.0.11 and Spring Security 7.1.3 overrides: the parent now
+  manages Spring Boot 4.2.0, Spring Framework 7.1.0 and Spring Security 7.2.0
+- Add jackson-datatype-jsr310 to swiyu-ecosystem-portal-service: Spring Boot 4.2 defaults to Jackson 3 and no
+  longer provides the Jackson 2 datatype modules used by the OpenAPI-generated client code
+- Re-scan the dependency trees, the UI dependency tree and the container image with Snyk after the upgrade:
+  no open high or critical findings. The unfixed flat finding SNYK-JS-FLAT-22148819 stays ignored until
+  2026-12-11
+
 ## 2.2.16
 
 ### Changed

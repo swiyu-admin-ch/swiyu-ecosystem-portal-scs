@@ -4,7 +4,7 @@
     <parent>
         <groupId>ch.admin.bj.swiyu</groupId>
         <artifactId>swiyu-ecosystem-portal-scs</artifactId>
-        <version>2.2.16-SNAPSHOT</version>
+        <version>2.2.17-SNAPSHOT</version>
     </parent>
     <artifactId>swiyu-ecosystem-portal-service</artifactId>
 
@@ -85,6 +85,13 @@
             <groupId>org.openapitools</groupId>
             <artifactId>jackson-databind-nullable</artifactId>
             <version>0.2.13</version>
+        </dependency>
+        <!-- The OpenAPI generator emits Jackson 2 code (RFC3339InstantDeserializer). Spring Boot 4.2
+             switched the default to Jackson 3 and no longer pulls in the Jackson 2 datatype modules,
+             so the generated sources need jackson-datatype-jsr310 explicitly. Version from jackson-2-bom. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
         <dependency>
             <groupId>com.tngtech.archunit</groupId>
