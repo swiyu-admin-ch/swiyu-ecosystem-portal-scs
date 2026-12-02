@@ -1,5 +1,8 @@
 # Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
 version: v1.25.1
+# Keep the npm (SNYK-JS-*) entries identical to the ones in swiyu-ecosystem-portal-ui/.snyk: the UI scan
+# runs with --file=swiyu-ecosystem-portal-ui/package.json and then reads that copy, not this one.
+# An entry renewed only here leaves the UI scan on the expired date and fails the build.
 # ignores vulnerabilities until expiry date; change duration by modifying expiry date
 ignore:
   SNYK-JS-FLAT-22148819:
@@ -10,6 +13,6 @@ ignore:
           webpack-merge. Reached only through the Angular build tooling
           (@angular-devkit/build-angular > webpack-merge), never shipped in the bundle.
           Track the upstream fix.
-        expires: 2026-12-11T09:00:00.000Z
-        created: 2026-11-27T09:00:00.000Z
+        expires: 2026-12-22T09:00:00.000Z
+        created: 2026-12-01T09:00:00.000Z
 patch:

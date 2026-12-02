@@ -9,6 +9,11 @@ import {errorHttpInterceptor, SUPPRESS_ERROR_ALERT_STATUSES} from './error-http-
 
 describe('ErrorHttpInterceptor', () => {
   let notificationService: {error: jest.Mock};
+  // the texts come from the translation files: the content team changes them, the test only checks that
+  // the interceptor combines title and message of the mapped status
+  const notFoundNotification = `${enTranslations['app_error_http_404_title']}: ${enTranslations['app_error_http_404_message']}`;
+  const dataInvalidNotification = `${enTranslations['app_error_business_DATA_INVALID_title']}: ${enTranslations['app_error_business_DATA_INVALID_message']}`;
+  const defaultNotification = `${enTranslations['app_error_default_title']}: ${enTranslations['app_error_default_message']}`;
 
   beforeEach(() => {
     notificationService = {error: jest.fn()};
@@ -28,7 +33,7 @@ describe('ErrorHttpInterceptor', () => {
       throwError(() => businessHttpErrorResponse(ApiErrorCode.DataInvalid))
     ).subscribe({
       error: () => {
-        expect(notificationService.error).toHaveBeenCalledWith('Invalid data: The submitted data is invalid.');
+        expect(notificationService.error).toHaveBeenCalledWith(dataInvalidNotification);
         done();
       }
     });
@@ -37,7 +42,7 @@ describe('ErrorHttpInterceptor', () => {
   it('falls back to http status mapping for non-business error', done => {
     executeInterceptor(apiHttpRequest(), () => throwError(() => ({status: 404, error: {message: 'x'}}))).subscribe({
       error: () => {
-        expect(notificationService.error).toHaveBeenCalledWith('Not found: The requested resource was not found.');
+        expect(notificationService.error).toHaveBeenCalledWith(notFoundNotification);
         done();
       }
     });
@@ -65,7 +70,7 @@ describe('ErrorHttpInterceptor', () => {
       () => throwError(() => ({status: 404, error: {message: 'x'}}))
     ).subscribe({
       error: () => {
-        expect(notificationService.error).toHaveBeenCalledWith('Not found: The requested resource was not found.');
+        expect(notificationService.error).toHaveBeenCalledWith(notFoundNotification);
         done();
       }
     });
@@ -74,7 +79,7 @@ describe('ErrorHttpInterceptor', () => {
   it('falls back to default mapping for unknown error type', done => {
     executeInterceptor(apiHttpRequest(), () => throwError(() => ({foo: 'bar'}))).subscribe({
       error: () => {
-        expect(notificationService.error).toHaveBeenCalledWith('Error: Something went wrong. Please try again.');
+        expect(notificationService.error).toHaveBeenCalledWith(defaultNotification);
         done();
       }
     });

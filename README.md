@@ -48,3 +48,34 @@ If you set the env variables you could use the following command:
 ```shell
 $ pams-proxy --uuid $AUTH_PAMS_USER_ID --qa $AUTH_PAMS_QA --host https://portal-r.trust-infra.swiyu.admin.ch --level S2Plus --env=ref  
 ```
+
+## Translations
+
+The UI uses `@ngx-translate/core` with the ICU MessageFormat compiler. The translations live in
+`swiyu-ecosystem-portal-ui/src/assets/i18n/{de,fr,it,en}.json` (one flat JSON per language).
+
+1. Extract the keys used in the code (adds missing keys as `""`, removes unused keys, sorts):
+   `cd swiyu-ecosystem-portal-ui && npm run generate:translations`
+2. Verify the JSON files against the reference content sheet `e-id_serviceportal_reference-content.xlsx`
+   (sheet `Reference List`, EID-7242) with the shared tool in the sibling `swiyu-tools` repository. Run it
+   from this repository root; the project name selects the profile (details in
+   `../swiyu-tools/translations/README.md`):
+   `../swiyu-tools/translations/translations verify`
+   The script resolves every `de.json` key by its `Textkey MAIN`, falls back to an exact match of the German
+   text in `DE Source`/`DE Target`, asks the developer when several reference rows share the same German text,
+   records the answer in `translation-mapping.csv` and lists the reference texts that are not used in the portal.
+3. Import the resolved texts (DE = `DE Target`, FR/IT/EN = `FR/IT/EN Target`):
+   `../swiyu-tools/translations/translations import [--dry-run]`
+   `--only-empty` keeps the existing wording and only fills empty values. `--help` lists all options.
+   Texts that the sheet delivers percent-encoded or with the mail merge fields of the e-mail templates are
+   decoded and get their `{handoverUrl}`/`{servicePortalUrl}` parameters back; the run lists every repair.
+   The tool needs no build step, it runs with the JDK 25 already required by the project.
+4. Verify: `npm test` (fails on empty translations) and `npm run build` (fails on missing translations).
+5. Document the result: `../swiyu-tools/translations/translations report` renders `translation-mapping.md` with four tables:
+   keys of the portal that have no entry in the sheet (with EN/DE text), sheet entries the portal does not use,
+   keys that were remapped to another sheet key because the German text is identical, and texts that the sheet
+   delivers url-encoded (the import decodes them and restores the `{handoverUrl}`/`{servicePortalUrl}` parameters).
+
+Keys that are only used dynamically must be registered with `translate.instant(...)`/`translate.get(...)` in a
+`translateSetup()` method, otherwise `--clean` removes them again. `Ctrl+Shift+K` shows translation keys instead of
+the translated text.

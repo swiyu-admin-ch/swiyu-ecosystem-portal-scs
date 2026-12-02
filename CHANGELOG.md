@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.19
+
+### Changed
+
+- Upgrade the jEAP Spring Boot parent from 41.44.0 to 41.45.0
+- Keep the npm overrides: without them the UI scan reports 10 findings again (9 high, 1 critical) in undici,
+  webpack-dev-server, websocket-driver and open
+- Raise the websocket-driver override from 0.8.0 to 0.8.2 to fix three newly published high findings
+  (SNYK-JS-WEBSOCKETDRIVER-23188800, -23188803 and -23188815) reached via faye-websocket
+- Add a vite override to 7.3.8 to fix the newly published critical finding SNYK-JS-VITE-23188818 in
+  vite 7.3.7, pulled in by @angular/build
+- Renew the flat ignore SNYK-JS-FLAT-22148819 until 2026-12-22 in the root and in the UI policy file: it had
+  expired on 2026-12-01, and no fixed flat release exists for the range webpack-merge requires
+- Cross-reference the root and the UI policy file, so a renewal can no longer miss the file the UI scan reads
+- Re-scan the dependency trees, the UI dependency tree and the container image with Snyk: no open high or
+  critical findings
+
+## 2.2.18
+
+### Added
+
+- Import the texts of the reference content sheet: 489 of 590 keys got a new text (de 279, fr 413, it 427,
+  en 385)
+
 ## 2.2.17
 
 ### Changed
