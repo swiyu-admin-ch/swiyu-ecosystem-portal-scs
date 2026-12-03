@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cross-reference the root and the UI policy file, so a renewal can no longer miss the file the UI scan reads
 - Re-scan the dependency trees, the UI dependency tree and the container image with Snyk: no open high or
   critical findings
+- Load Vault secrets as env variables in the entrypoint
 
 ## 2.2.18
 

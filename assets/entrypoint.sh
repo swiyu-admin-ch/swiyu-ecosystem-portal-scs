@@ -13,6 +13,21 @@ else
     echo " => No certificates found, skipping"
 fi
 
+# Load Vault secrets as env variables (same as jeap-rhos-entrypoint 1.2.0)
+# Full switch to jeap-rhos-entrypoint is out of scope: it changes how the app starts and would need extra testing
+echo "INFO: Load environment from Vault secret files"
+for envfile in /vault/secrets/*.env /vault/secrets-extra/*.env; do
+  [ -f "$envfile" ] || continue
+  echo "INFO: Load $envfile"
+  set -a
+  # shellcheck disable=SC1090
+  if ! . "$envfile"; then
+    echo "ERROR: Failed to load $envfile" >&2
+    exit 1
+  fi
+  set +a
+done
+
 java -Duser.timezone=Europe/Zurich \
 -Dspring.config.location=classpath:application.yml \
 -Dfile.encoding=UTF-8 \
