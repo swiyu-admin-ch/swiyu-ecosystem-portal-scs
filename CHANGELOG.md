@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.21
+
+### Changed
+
+- Upgrade the jEAP Spring Boot parent from 41.45.1 to 42.0.0
+- Keep the npm overrides for ws, http-proxy-middleware, websocket-driver and vite: they fix high/critical
+  findings reached only through build and test tooling (webpack-dev-server, jsdom, @angular-devkit/build-angular)
+  and are not part of the shipped bundle
+- Re-scan the dependency trees, the UI dependency tree and the container image with Snyk: no open high or
+  critical findings. The unfixed flat finding SNYK-JS-FLAT-22148819 stays ignored until 2026-12-22
+
 ## 2.2.20
 
 ### Changed
