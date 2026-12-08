@@ -46,7 +46,7 @@
     "@angular/cli": "^21.2.29",
     "@angular/compiler-cli": "^21.2.25",
     "@eslint/js": "^10.0.1",
-    "@openapitools/openapi-generator-cli": "^2.42.0",
+    "@openapitools/openapi-generator-cli": "^2.43.0",
     "@schematics/angular": "^21.2.21",
     "@types/jest": "^30.0.0",
     "@vendure/ngx-translate-extract": "^10.2.0",
@@ -84,22 +84,24 @@
   },
   "overrides": {
     "@angular/build": {
-      ".": "^21.2.29",
-      "undici": "^7.30.2"
-    },
-    "get-uri": {
-      "basic-ftp": "^6.2.6"
+      "undici": "^7.30.4",
+      "vite": "^7.3.8",
+      "domutils": "^4.1.0",
+      "css-select": "^7.0.0"
     },
     "http-proxy-middleware": "^4.2.2",
+    "jsdom": {
+      "undici": "^8.14.1"
+    },
     "msgpackr": "^2.1.4",
-    "parse5": "^8.1.1",
+    "node-gyp": {
+      "undici": "^7.30.4"
+    },
     "vite": "^7.3.8",
     "webpack-dev-server": {
-      ".": "^5.2.7",
-      "open": "^11.0.0"
+      ".": "^5.2.7"
     },
-    "websocket-driver": "^0.8.2",
-    "websocket-extensions": "^0.2.0",
-    "ws": "^8.23.1"
+    "websocket-driver": "^0.8.3",
+    "postcss-selector-parser": "^7.1.8"
   }
 }

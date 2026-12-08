@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.22
+
+### Changed
+
+- Upgrade the jEAP Spring Boot parent from 42.0.0 to 42.2.0
+- Update the npm overrides: undici 7.30.4 (@angular/build, node-gyp) and 8.14.1 (jsdom), vite 7.3.8, domutils 4.1.0,
+  postcss-selector-parser 7.1.8, msgpackr 2.1.4, http-proxy-middleware 4.2.2, websocket-driver 0.8.3 and
+  webpack-dev-server 5.2.7; drop the basic-ftp, parse5, axios, ws, websocket-extensions and get-uri overrides
+- Update @openapitools/openapi-generator-cli from 2.42.0 to 2.43.0 (basic-ftp findings)
+- Add a 14-day Snyk ignore for SNYK-JS-OPEN-22112123; the flat ignore stays until 2026-12-22
+
 ## 2.2.21
 
 ### Changed
