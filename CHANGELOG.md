@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.24
+
+### Changed
+
+- Upgrade the container base image from bit-base-images-docker-hosted.nexus.bit.admin.ch/bit/eclipse-temurin:25-jre-ubi9-minimal
+  to bit-base-images-docker-hosted.nexus.bit.admin.ch/bit/eclipse-temurin:25-jre-ubi10-minimal
+
+## 2.2.23
+
+### Changed
+
+- Upgrade ch.admin.bit.jeap:jeap-spring-boot-parent from 42.2.0 to 42.3.0
+- Trim the UI CVE overrides in package.json to the seven still required after re-resolving the dependency
+  tree: @angular/build > undici ^7.30.4, @angular/build > domutils ^4.1.0, @angular/build >
+  css-select ^7.0.0, http-proxy-middleware ^3.0.11, msgpackr ^2.1.4, webpack-dev-server 5.2.7 and
+  websocket-driver ^0.8.3
+- The flat (SNYK-JS-FLAT-22148819) and open (SNYK-JS-OPEN-22112123) findings remain ignored until
+  2026-12-22 and 2026-12-21 respectively (no compatible fix)
+- Re-scan the dependency tree (Maven and npm) and the container image with Snyk: no open high or critical
+  findings
+
 ## 2.2.22
 
 ### Changed
