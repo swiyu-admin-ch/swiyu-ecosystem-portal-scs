@@ -1,7 +1,15 @@
 <div class="header">
-  <div class="step">{{ step() }}</div>
+  <!-- The step number is decorative: the title already announces "Step x of y" -->
+  <div class="step" aria-hidden="true">{{ step() }}</div>
   <div class="text-container">
-    <h3 class="title">{{ title() }}</h3>
+    <h3
+      class="title"
+      [attr.aria-label]="
+        'eportal_accessibility_step_ariaLabel' | translate: { step: step(), totalSteps: totalSteps(), title: title() }
+      "
+    >
+      {{ title() }}
+    </h3>
     <span>{{ subtitle() }}</span>
   </div>
   <ng-content select="[processStepHeaderExtra]"></ng-content>

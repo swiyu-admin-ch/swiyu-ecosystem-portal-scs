@@ -1,6 +1,7 @@
 import {CommonModule} from '@angular/common';
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 import {MatIcon} from '@angular/material/icon';
+import {TranslatePipe} from '@ngx-translate/core';
 import {ObAlertComponent} from '@oblique/oblique';
 
 export interface ProcessLink {
@@ -15,7 +16,7 @@ export type AlertType = 'info' | 'success' | 'warning' | 'error';
 @Component({
   selector: 'app-process-step',
   standalone: true,
-  imports: [CommonModule, MatIcon, ObAlertComponent],
+  imports: [CommonModule, MatIcon, ObAlertComponent, TranslatePipe],
   templateUrl: './process-step.component.html',
   styleUrl: './process-step.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +27,10 @@ export type AlertType = 'info' | 'success' | 'warning' | 'error';
   }
 })
 export class ProcessStepComponent {
+  /** 1-based index of the step within the process. */
   step = input.required<number>();
+  /** Total number of steps in the process, used for the accessible title. */
+  totalSteps = input.required<number>();
   title = input.required<string>();
   subtitle = input<string | undefined>();
 

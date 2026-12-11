@@ -1,5 +1,5 @@
 import {APP_BASE_HREF, DOCUMENT, NgOptimizedImage} from '@angular/common';
-import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, effect, inject, OnInit, signal, viewChild} from '@angular/core';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCard, MatCardContent, MatCardImage, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
@@ -86,6 +86,17 @@ export class PartnerRegistrationStepProductSelectionComponent
   readonly requiresEnvironmentRedirect = computed(() => this.isPreview() !== this.isOnIntegrationEnvironment());
   readonly isPrimaryEnvironmentEnabled = computed(() => this.appConfigService.isFunctionalityPrimaryEnvironmentEnabled);
 
+  readonly productToggle = viewChild<MatSlideToggle>('govPricingToggle');
+
+  constructor() {
+    super();
+    effect(() => {
+      if (this.showProducts()) {
+        this.productToggle()?.focus();
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.environments.set(this.appConfigService.environments);
     this.primaryOnboardingUrl.set(this.buildEnvironmentOnboardingUrl(this.environments()?.primaryBaseUrl));
@@ -134,6 +145,11 @@ export class PartnerRegistrationStepProductSelectionComponent
 
   onTrustLevelCardKeydown(event: KeyboardEvent, level: TrustLevel): void {
     if (event.key === 'Enter' || event.key === ' ') {
+      if ((event?.target as HTMLAnchorElement).tagName?.toLowerCase() === 'a') {
+        event.stopPropagation();
+        return;
+      }
+
       event.preventDefault();
       this.trustLevelForm.get('trustLevel')?.setValue(level);
     }

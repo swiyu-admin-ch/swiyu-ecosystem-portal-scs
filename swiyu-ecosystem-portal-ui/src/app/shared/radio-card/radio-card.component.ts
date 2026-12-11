@@ -1,4 +1,4 @@
-import {Component, EventEmitter, input, Output} from '@angular/core';
+import {Component, ElementRef, EventEmitter, input, Output, viewChild} from '@angular/core';
 import {MatCard, MatCardContent} from '@angular/material/card';
 
 @Component({
@@ -16,6 +16,10 @@ export class RadioCardComponent {
   disabled = input<boolean>(false);
   @Output() cardSelect = new EventEmitter<void>();
 
+  readonly matCard = viewChild('root', {
+    read: ElementRef<HTMLElement>
+  });
+
   onCardInteraction() {
     if (this.disabled() || this.checked()) {
       return;
@@ -28,5 +32,9 @@ export class RadioCardComponent {
       event.preventDefault();
       this.onCardInteraction();
     }
+  }
+
+  focus() {
+    this.matCard()!.nativeElement.focus();
   }
 }

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.25
+
+### Changed
+
+- Improve overall accessibility focusing on keyboard navigation, HTML semantics and aria label announcements
+
 ## 2.2.24
 
 ### Changed
@@ -274,6 +280,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 2.1.7
 
 ### Added
+
 - The business partner profile shows a dialog if changes were not saved when leaving or changing the form.
 
 ## 2.1.6
@@ -294,6 +301,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Business Partner detail page now displays an additional notification after a DID is initialized. This behavior is triggered by the notification query parameter in the link included in the success notification email.
 
 ## 2.1.4
+
+### Changed
+
+- `app-process-step` now takes the current step, the total number of steps and the title as inputs and always derives
+  its accessible title as "Step {step} of {total}: {title}". The `titleAriaLabel` input is removed, all usages are
+  adapted
 
 ### Fixed
 
@@ -463,9 +476,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
--
-    - Resolve Snyk npm findings: override `fast-uri` to 3.1.7 and `undici@^8` to 8.10.2, and ignore `undici@7.29.0` (via
-      `@angular/build`) until the Angular 22 upgrade
+- - Resolve Snyk npm findings: override `fast-uri` to 3.1.7 and `undici@^8` to 8.10.2, and ignore `undici@7.29.0` (via
+    `@angular/build`) until the Angular 22 upgrade
 
 ## 1.22.2
 
@@ -1337,12 +1349,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - REST Endpoints are now secured by checking against the following roles:
-    - ti*@trustonboardingsubmission*@read
-    - ti*@trustonboardingsubmission*@write
-    - ti*@identifier*#read
-    - ti*@identifier*#write
-    - ti*@businesspartner*#read
-    - ti*@businesspartner*#write
+  - ti*@trustonboardingsubmission*@read
+  - ti*@trustonboardingsubmission*@write
+  - ti*@identifier*#read
+  - ti*@identifier*#write
+  - ti*@businesspartner*#read
+  - ti*@businesspartner*#write
 
 ## 1.5.0
 

@@ -79,10 +79,22 @@ const appConfig: ApplicationConfig = {
       accessibilityStatement: {
         applicationName: 'swiyu Service Portal',
         createdOn: new Date('2025-10-29'),
-        conformity: 'full',
-        applicationOperator:
-          'Replace me with the name and address of the federal office that exploit this application, HTML is permitted',
-        contact: [{/* at least 1 email or phone number has to be provided */ email: ''}]
+        reviewedOn: new Date('2025-10-29'),
+        conformity: 'partial',
+        exceptions: [
+          'i18n.routes.accessibility.exception.first',
+          'i18n.routes.accessibility.exception.second',
+          'i18n.routes.accessibility.exception.third'
+        ],
+        applicationOperator: 'swiyu, Bruckenstrasse 50, 3005 Bern',
+        contact: [
+          {email: 'swiyu@bit.admin.ch', context: 'swiyu Team'},
+          {phone: '+41 11 111 11 11'},
+          {
+            url: 'https://swiyu.admin.ch',
+            context: 'swiyu Homepage'
+          }
+        ]
       }
     }),
     provideOAuthClient({

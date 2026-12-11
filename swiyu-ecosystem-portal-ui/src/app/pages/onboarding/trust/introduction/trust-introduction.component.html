@@ -32,7 +32,11 @@
     </div>
   </div>
   <app-process [title]="'app_site_onboarding_trust_introduction_explainer-title' | translate">
-    <app-process-step [step]="1" [title]="'eportal_onboardingTR_overview_cardTitle_addDetails' | translate">
+    <app-process-step
+      [step]="1"
+      [totalSteps]="5"
+      [title]="'eportal_onboardingTR_overview_cardTitle_addDetails' | translate"
+    >
       <ng-container processStepLinks>
         <ul>
           <li>{{ "eportal_onboardingTR_overview_cardText_addDetails1" | translate }}</li>
@@ -41,14 +45,22 @@
         </ul>
       </ng-container>
     </app-process-step>
-    <app-process-step [step]="2" [title]="'eportal_onboardingTR_overview_cardTitle_selectDID' | translate">
+    <app-process-step
+      [step]="2"
+      [totalSteps]="5"
+      [title]="'eportal_onboardingTR_overview_cardTitle_selectDID' | translate"
+    >
       <ng-container processStepLinks>
         <ul>
           <li>{{ "eportal_onboardingTR_overview_cardText_selectDID1" | translate }}</li>
         </ul>
       </ng-container>
     </app-process-step>
-    <app-process-step [step]="3" [title]="'eportal_onboardingTR_overview_cardTitle_formalProof' | translate">
+    <app-process-step
+      [step]="3"
+      [totalSteps]="5"
+      [title]="'eportal_onboardingTR_overview_cardTitle_formalProof' | translate"
+    >
       <ng-container processStepLinks>
         <ul>
           <li>{{ "eportal_onboardingTR_overview_cardText_formalProof1" | translate }}</li>
@@ -56,7 +68,11 @@
         </ul>
       </ng-container>
     </app-process-step>
-    <app-process-step [step]="4" [title]="'eportal_onboardingTR_overview_cardTitle_technicalProof' | translate">
+    <app-process-step
+      [step]="4"
+      [totalSteps]="5"
+      [title]="'eportal_onboardingTR_overview_cardTitle_technicalProof' | translate"
+    >
       <ng-container processStepLinks>
         <ul>
           <li>{{ "eportal_onboardingTR_overview_cardText_technicalProof1" | translate }}</li>
@@ -67,6 +83,7 @@
     @if (appConfigService.isFunctionalityAutomaticApprovalEnabled) {
       <app-process-step
         [step]="5"
+        [totalSteps]="5"
         [title]="'eportal_site_onboarding_trust_introduction_steps_automaticApproval_title' | translate"
       >
         <ng-container processStepLinks>
@@ -76,7 +93,11 @@
         </ng-container>
       </app-process-step>
     } @else {
-      <app-process-step [step]="5" [title]="'eportal_onboardingTR_overview_cardTitle_awaitVerification' | translate">
+      <app-process-step
+        [step]="5"
+        [totalSteps]="5"
+        [title]="'eportal_onboardingTR_overview_cardTitle_awaitVerification' | translate"
+      >
         <ng-container processStepLinks>
           <ul>
             <li>{{ "eportal_onboardingTR_overview_cardText_awaitVerification1" | translate }}</li>

@@ -20,6 +20,7 @@
     </div>
     <form [formGroup]="partnerSelectionForm" class="sw-radio-card-container" obSelectableGroup>
       <app-radio-card
+        #firstPartnerTypeRadio
         [dataCy]="'partnerTypeBusiness'"
         [value]="PartnerTypeSelection.Business"
         (cardSelect)="partnerSelectionForm.controls.partnerType.setValue(PartnerTypeSelection.Business)"
@@ -102,16 +103,19 @@
 
         <app-process-step
           [step]="1"
+          [totalSteps]="3"
           [title]="'eportal_GOV_profile_submit_cardTitle' | translate"
           [description]="'eportal_GOV_profile_submit_cardText' | translate"
         />
         <app-process-step
           [step]="2"
+          [totalSteps]="3"
           [title]="'eportal_GOV_profile_access_cardTitle' | translate"
           [description]="'eportal_GOV_profile_access_cardText' | translate"
         />
         <app-process-step
           [step]="3"
+          [totalSteps]="3"
           [title]="'eportal_GOV_profile_setup_cardTitle' | translate"
           [description]="'eportal_GOV_profile_setup_cardText' | translate"
         />
@@ -138,7 +142,7 @@
         <div class="sw-form-header">
           <h3>{{ "eportal_onboarding_address" | translate }}</h3>
           <div>
-            <app-info-icon>
+            <app-info-icon [ariaLabel]="'eportal_onboarding_profile_organisation_infoIcon_ariaLabel' | translate">
               <h3>{{ "eportal_onboarding_profile_organisation_infoTitle" | translate }}</h3>
               <p>{{ "eportal_onboarding_profile_organisation_infoText" | translate }}</p>
             </app-info-icon>
@@ -149,6 +153,7 @@
             <mat-form-field>
               <mat-label>{{ "eportal_global_uid" | translate }}</mat-label>
               <input
+                #firstPartnerTypeInput
                 matInput
                 [formControl]="partnerRegistrationForm.controls.uid"
                 [placeholder]="'eportal_global_uid' | translate"
@@ -165,7 +170,7 @@
             </mat-form-field>
           </div>
           <div>
-            <app-info-icon>
+            <app-info-icon [ariaLabel]="'eportal_onboarding_profile_uid_infoIcon_ariaLabel' | translate">
               <h3>{{ "eportal_onboarding_profile_uid_infoTitle" | translate }}</h3>
               <p>{{ "eportal_onboarding_profile_uid_infoText" | translate }}</p>
             </app-info-icon>
@@ -253,7 +258,7 @@
       <div id="partner-contact" class="sw-wizard-lvl-2 ob-grid form-container">
         <div class="sw-form-header">
           <h3>{{ "eportal_onboarding_contact" | translate }}</h3>
-          <app-info-icon>
+          <app-info-icon [ariaLabel]="'eportal_onboarding_profile_contact_infoIcon_ariaLabel' | translate">
             <h3>{{ "eportal_onboarding_profile_contact_infoTitle" | translate }}</h3>
             <p>{{ "eportal_onboarding_profile_contact_infoText" | translate }}</p>
           </app-info-icon>

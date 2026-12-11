@@ -53,6 +53,7 @@
         <app-process [title]="'eportal_onboarding_development_sectionTitle_overviewDID' | translate">
           <app-process-step
             [step]="1"
+            [totalSteps]="3"
             [subtitle]="'eportal_onboarding_development_swiyuAPI_cardSubtitle' | translate"
             [title]="'eportal_onboarding_development_swiyuAPI_cardTitle' | translate"
           >
@@ -87,6 +88,7 @@
 
           <app-process-step
             [step]="2"
+            [totalSteps]="3"
             [subtitle]="'eportal_onboarding_development_preparation_cardSubtitle' | translate"
             [title]="'eportal_onboarding_development_preparation_cardTitle' | translate"
           >
@@ -112,6 +114,7 @@
 
           <app-process-step
             [step]="3"
+            [totalSteps]="3"
             [subtitle]="'eportal_onboarding_development_toolbox_cardSubtitle' | translate"
             [title]="'eportal_onboarding_development_toolbox_cardTitle' | translate"
           >
@@ -187,7 +190,11 @@
               {{ "eportal_onboarding_development_btnSec_emailTemplate" | translate }}
             </a>
           </ng-container>
-          <app-process-step [step]="1" [title]="'eportal_onboarding_development_invitation_cardTitle' | translate">
+          <app-process-step
+            [step]="1"
+            [totalSteps]="3"
+            [title]="'eportal_onboarding_development_invitation_cardTitle' | translate"
+          >
             <div>{{ "eportal_onboarding_development_invitation_cardText" | translate }}</div>
             <ng-container processStepLinks>
               <div class="bottom-links">
@@ -199,7 +206,11 @@
             </ng-container>
           </app-process-step>
 
-          <app-process-step [step]="2" [title]="'eportal_onboarding_development_handover_cardTitle' | translate">
+          <app-process-step
+            [step]="2"
+            [totalSteps]="3"
+            [title]="'eportal_onboarding_development_handover_cardTitle' | translate"
+          >
             <div>{{ "eportal_onboarding_development_handover_cardText" | translate }}</div>
             <ng-container processStepLinks>
               <div class="bottom-links">
@@ -215,7 +226,11 @@
             </ng-container>
           </app-process-step>
 
-          <app-process-step [step]="3" [title]="'eportal_onboarding_development_setup_cardTitle' | translate">
+          <app-process-step
+            [step]="3"
+            [totalSteps]="3"
+            [title]="'eportal_onboarding_development_setup_cardTitle' | translate"
+          >
             <div>{{ "eportal_onboarding_development_setup_cardText" | translate }}</div>
           </app-process-step>
         </app-process>

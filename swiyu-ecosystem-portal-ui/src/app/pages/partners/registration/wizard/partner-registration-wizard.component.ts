@@ -24,6 +24,7 @@ export class PartnerRegistrationWizardComponent implements AfterViewInit, OnDest
   @ViewChild('stepper') stepper!: MatStepper;
   @ViewChild(ErrorSummaryComponent) errorSummary!: ErrorSummaryComponent;
   protected readonly service = inject(PartnerRegistrationWizardService);
+  protected readonly totalSteps = getBaseStepLastSegments(this.service.isPaymentEnabled).length;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly elementRef = inject(ElementRef);

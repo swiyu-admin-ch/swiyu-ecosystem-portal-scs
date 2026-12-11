@@ -17,7 +17,11 @@
     </div>
 
     <app-process [title]="'eportal_verifyAdditionalDIDs_sectionTitle_proofOfPossession' | translate">
-      <app-process-step [step]="1" [title]="'eportal_verifyAdditionalDIDs_prepareData_cardTitle' | translate">
+      <app-process-step
+        [step]="1"
+        [totalSteps]="3"
+        [title]="'eportal_verifyAdditionalDIDs_prepareData_cardTitle' | translate"
+      >
         <div>{{ "eportal_verifyAdditionalDIDs_prepareData_cardText" | translate }}</div>
 
         <ng-container processStepLinks>
@@ -36,6 +40,7 @@
 
       <app-process-step
         [step]="2"
+        [totalSteps]="3"
         [title]="'eportal_verifyAdditionalDIDs_createProofOfPossession_cardTitle' | translate"
       >
         <ng-container processStepAlert>
@@ -62,6 +67,7 @@
 
       <app-process-step
         [step]="3"
+        [totalSteps]="3"
         [title]="'eportal_verifyAdditionalDIDs_submitProofOfPossession_cardTitle' | translate"
       >
         <div>{{ "eportal_verifyAdditionalDIDs_submitProofOfPossession_cardText" | translate }}</div>

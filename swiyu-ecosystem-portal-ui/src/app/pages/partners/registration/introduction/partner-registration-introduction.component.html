@@ -17,7 +17,7 @@
         >
           {{ "eportal_GOV_start_btnSec" | translate }} <mat-icon svgIcon="mail" />
         </a>
-        <app-info-icon>
+        <app-info-icon [ariaLabel]="'eportal_GOV_start_infoIcon_ariaLabel' | translate">
           <h3>{{ "eportal_GOV_start_tooltip_title" | translate }}</h3>
           <p>{{ "eportal_GOV_start_tooltip_text_p1" | translate }}</p>
           <p>{{ "eportal_GOV_start_tooltip_text_p2" | translate }}</p>
@@ -31,6 +31,7 @@
       @for (step of registrationSteps; track step; let i = $index) {
         <app-process-step
           [step]="$index + 1"
+          [totalSteps]="registrationSteps.length"
           [title]="step.title | translate"
           [subtitle]="step.subtitle | translate"
           [description]="step.description | translate"
@@ -40,7 +41,7 @@
   </div>
   <div class="introduction-bottom">
     <div class="swiyu-logo">
-      <img src="../../../../../assets/images/swiyu.png" alt="swiyu logo" />
+      <img src="../../../../../assets/images/swiyu.png" alt="swiyu logo" aria-hidden="true" />
     </div>
     <div class="swiyu-info">
       <h2>{{ "eportal_onboarding_start_sectionTitle_swiyuAdd" | translate }}</h2>

@@ -15,6 +15,8 @@ import {ObButtonDirective, ObNotificationService} from '@oblique/oblique';
 export class ClipboardComponent {
   label = input<string>();
   value = input.required<string>();
+  /** Accessible name of the copy button. Defaults to the generic "Copy" translation. */
+  ariaLabel = input<string>();
 
   private readonly notificationService = inject(ObNotificationService);
   private readonly translateService = inject(TranslateService);

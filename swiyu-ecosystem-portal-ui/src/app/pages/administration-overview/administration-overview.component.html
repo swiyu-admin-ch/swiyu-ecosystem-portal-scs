@@ -25,9 +25,9 @@
 
   <div class="sw-flex-space-between page-header">
     <h1>{{ "eportal_adminOverview_pageTitle" | translate }}</h1>
-    <a
+    <button
+      type="button"
       (click)="navigateToBusinessPartnerRegistration()"
-      (keydown)="navigateToBusinessPartnerRegistration()"
       mat-button
       obButton="secondary"
       tabindex="0"
@@ -35,7 +35,7 @@
     >
       <mat-icon svgIcon="plus" />
       {{ "eportal_global_btnSec_addProfileForNewOrg" | translate }}
-    </a>
+    </button>
   </div>
 
   <div class="ob-flex">

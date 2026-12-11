@@ -1,9 +1,11 @@
 <mat-card
+  #root
   (keydown)="onKeyBoardInteraction($event)"
   (click)="onCardInteraction()"
   role="radio"
   aria-checked="false"
   [attr.aria-checked]="checked()"
+  [tabindex]="disabled() ? -1 : 0"
   [class.ob-selectable]="true"
   [class.ob-selected]="checked()"
   [class.error-card]="hasError()"

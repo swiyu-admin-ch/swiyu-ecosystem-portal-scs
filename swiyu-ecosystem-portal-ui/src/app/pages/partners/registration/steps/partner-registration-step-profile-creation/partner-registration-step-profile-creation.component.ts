@@ -1,5 +1,5 @@
 import {DOCUMENT} from '@angular/common';
-import {Component, computed, DestroyRef, inject, signal} from '@angular/core';
+import {Component, computed, DestroyRef, effect, ElementRef, inject, signal, viewChild} from '@angular/core';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatButton} from '@angular/material/button';
@@ -99,6 +99,11 @@ export class PartnerRegistrationStepProfileCreationComponent extends AbstractOnb
   private readonly appConfigService = inject(AppConfigService);
   private readonly document = inject<Document>(DOCUMENT);
 
+  readonly firstPartnerTypeRadio = viewChild<RadioCardComponent>('firstPartnerTypeRadio');
+  readonly firstPartnerTypeInput = viewChild('firstPartnerTypeInput', {
+    read: ElementRef<HTMLInputElement>
+  });
+
   readonly partnerTypeBusinessDisabled = computed(
     () => !this.appConfigService.isFunctionalityAllowPartnerBaseOnboardingBusinessEnabled
   );
@@ -158,9 +163,20 @@ export class PartnerRegistrationStepProfileCreationComponent extends AbstractOnb
   constructor() {
     super();
     this.translateSetup();
+
+    effect(() => {
+      if (this.firstStepCompleted()) {
+        const isPartnerTypeFormValid = this.partnerSelectionForm.controls.partnerType.valid;
+        if (isPartnerTypeFormValid) {
+          this.firstPartnerTypeInput()?.nativeElement.focus();
+        }
+      }
+    });
+
     this.partnerRegistrationForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.partnerRegistrationForm.valid) {
         const value = this.partnerRegistrationForm.getRawValue();
+
         this.wizardService.updatePartnerDetails({
           organizationName: value.name!,
           businessPartnerType: this.partnerSelectionForm.controls.partnerType.value!,
@@ -217,6 +233,10 @@ export class PartnerRegistrationStepProfileCreationComponent extends AbstractOnb
       console.log('errors', errors);
       const isPartnerStepValid = this.partnerSelectionForm.controls.partnerType.valid;
       this.onStepError?.(errors);
+
+      if (!isPartnerStepValid) {
+        this.firstPartnerTypeRadio()!.focus();
+      }
       this.firstStepCompleted.set(isPartnerStepValid);
       return false;
     }

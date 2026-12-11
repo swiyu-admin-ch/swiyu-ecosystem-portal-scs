@@ -8,7 +8,7 @@
   <button
     (click)="copyToClipboard()"
     [matTooltip]="'app_site_did-details_aria_copy' | translate"
-    [attr.aria-label]="'app_site_did-details_aria_copy' | translate"
+    [attr.aria-label]="ariaLabel() ?? ('app_site_did-details_aria_copy' | translate)"
     mat-icon-button
     obButton="secondary"
   >

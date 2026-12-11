@@ -105,7 +105,12 @@
                 @for (value of group().get(field.key)?.value; track value) {
                   <div>
                     @if (field.canCopy) {
-                      <app-clipboard [value]="value" />
+                      <app-clipboard
+                        [value]="value"
+                        [ariaLabel]="
+                          'app_site_did-details_aria_copy-field' | translate: { field: (field.label | translate) }
+                        "
+                      />
                     } @else {
                       <span>{{ value || "-" }}</span>
                     }
@@ -116,7 +121,12 @@
               <div class="field-row">
                 <span class="caption">{{ field.label | translate }}</span>
                 @if (field.canCopy) {
-                  <app-clipboard [value]="group().get(field.key)?.value" />
+                  <app-clipboard
+                    [value]="group().get(field.key)?.value"
+                    [ariaLabel]="
+                      'app_site_did-details_aria_copy-field' | translate: { field: (field.label | translate) }
+                    "
+                  />
                 } @else if (field.type === "datetime") {
                   <span>{{ formatDatetime(group().get(field.key)?.value) }}</span>
                 } @else if (field.selectOptions) {
