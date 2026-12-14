@@ -1,10 +1,10 @@
 import {NgStyle} from '@angular/common';
-import {Component, HostListener, inject, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit, SecurityContext} from '@angular/core';
 import {MatChip} from '@angular/material/chips';
 import {MatIconRegistry} from '@angular/material/icon';
 import {DomSanitizer} from '@angular/platform-browser';
 import {ActivatedRoute, Router} from '@angular/router';
-import {UntilDestroy} from '@ngneat/until-destroy';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {TranslateModule, TranslateService} from '@ngx-translate/core';
 import {
   ObDocumentMetaService,
@@ -75,6 +75,7 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     this.config.layout.hasMaxWidth = true;
     this.configureServiceNavigation();
+    this.headerService.logoutUrl$.pipe(untilDestroyed(this)).subscribe(logoutUrl => this.performLogout(logoutUrl));
     this.authService.configureFlow(this.appConfigService.authConfig(), this.appConfigService.tokenRefreshEnabled);
     this.config.header.serviceNavigation.infoLinks = [
       {
@@ -126,15 +127,45 @@ export class AppComponent implements OnInit {
     this.lang.instant('eportal_global_product_label_testenvironment');
   }
 
+  // Oblique emits the PAMS logout URL once when the user clicks logout (since handleLogout is false).
+  // With the backend mock there is no PAMS: the OIDC logout is performed by the frontend itself, using
+  // the end-session endpoint from the already loaded discovery document (and clearing the tokens).
+  // Otherwise the portal's local OIDC tokens are wiped and the browser navigates to the PAMS logout URL,
+  // which terminates the PAMS/Keycloak session and redirects to ePortal (by design).
+  private performLogout(logoutUrl: string): void {
+    if (this.appConfigService.mockWidget) {
+      if (this.authService.hasLogoutUrl) {
+        this.authService.logOut();
+      } else {
+        // no end-session endpoint in the discovery document: clearing the session and reloading
+        // restarts the login flow (see AuthService.configureFlow)
+        this.authService.clearLocalSession();
+        this.window.location.reload();
+      }
+      return;
+    }
+    this.authService.clearLocalSession();
+    if (logoutUrl) {
+      const sanitized = this.sanitizer.sanitize(SecurityContext.URL, logoutUrl);
+      if (sanitized) {
+        this.window.location.href = sanitized;
+      }
+    }
+  }
+
   private configureServiceNavigation(): void {
     const serviceNavigation = this.headerService.serviceNavigationConfiguration;
     serviceNavigation.displayInfo = true;
     serviceNavigation.displayLanguages = true;
     serviceNavigation.displayMessage = true;
     serviceNavigation.displayApplications = true;
-    serviceNavigation.displayAuthentication = true;
+    // no PAMS is reachable (see main.ts): hide the authentication area instead of showing a broken/disabled login button
+    serviceNavigation.displayAuthentication = this.appConfigService.pamsWidgetAvailable;
     serviceNavigation.displayProfile = true;
     serviceNavigation.profileLinks = [];
+    // we take over the logout on logoutUrl$: local tokens are wiped and the emitted PAMS logout URL is
+    // followed; with the widget mock a full OIDC logout is performed instead
+    serviceNavigation.handleLogout = false;
     serviceNavigation.pamsAppId = this.appConfigService.eportalConfig?.pamsAppId;
     serviceNavigation.returnUrl = this.window.location.href;
     serviceNavigation.infoContact = {

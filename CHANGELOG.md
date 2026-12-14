@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.27
+
+### Added
+
+- ePortal service-navigation widget mock in the backend (`EportalWidgetMockController`, `/api/v2/widget/config`,
+  `/api/widget/state`, `/api/widget/notifications/count`, always logged in). Enabled with
+  `app.frontend.eportal.mock-widget` (`MOCK_WIDGET`), `true` in the `local` profile, `false` by default; it requires a
+  configured PAMS environment (the `local` profile sets `REF`). The mock is hidden from the public API docs and logs a
+  warning at startup
+- `mockWidget` flag in the `/api/app-config` `EportalConfig`
+- `docs/login-systems.md` describing how the portal login (OIDC), the oauth mock, the DEV keycloak, the ePortal
+  widget mock and the ePortal proxy interact and what each setup needs to be configured
+
+### Changed
+
+- Service navigation configuration: where no PAMS widget API is reachable (DEV without the mock, stages without a
+  PAMS environment) the widget is no longer configured and the authentication area is hidden, instead of showing the
+  login error notifications and a disabled login button
+- On localhost without the mock the widget points at the PAMS proxy `http://localhost:8207/` again (see README);
+  with the mock it is served same-origin by the backend
+
+### Fixed
+
+- Logout now also ends the portal's own session: the local OIDC tokens are cleared when the user logs out. In real
+  PAMS environments the browser still navigates to the PAMS/Keycloak logout URL (→ ePortal, by design); with the
+  widget mock the frontend performs the OIDC logout itself using the discovery document's end-session endpoint
+- A failed background token refresh (`token_refresh_error`/`silent_refresh_error`) now clears the stale local session
+  and starts the login again when the refresh token is no longer valid (rejected by the IdP or session ended); transient
+  failures (offline, 5xx) keep the session
+
+## 2.2.26
+
+### Changed
+
+- Upgrade ch.admin.bit.jeap:jeap-spring-boot-parent from 42.3.0 to 42.6.1
+
 ## 2.2.25
 
 ### Changed

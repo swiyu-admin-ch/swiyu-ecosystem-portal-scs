@@ -31,6 +31,7 @@ app:
       pams-app-id: ${PAMS_APP_ID:}
       info-contact-email: ecosystem@swiyu.admin.ch
       environment: ${PAMS_ENVIRONMENT:}
+      mock-widget: ${MOCK_WIDGET:false}
     environments:
       primaryBaseUrl: ${ENVIRONMENT_PRIMARY_BASE_URL:}
       integrationBaseUrl: ${ENVIRONMENT_INTEGRATION_BASE_URL:""} # can be empty

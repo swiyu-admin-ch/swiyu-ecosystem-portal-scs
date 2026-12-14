@@ -8,13 +8,7 @@ import {ApplicationConfig, provideAppInitializer, provideZoneChangeDetection} fr
 import {bootstrapApplication} from '@angular/platform-browser';
 import {provideRouter, withComponentInputBinding} from '@angular/router';
 import {provideTranslateCompiler} from '@ngx-translate/core';
-import {
-  OB_BANNER,
-  OB_PAMS_CONFIGURATION,
-  ObEPamsEnvironment,
-  ObHttpApiInterceptor,
-  provideObliqueConfiguration
-} from '@oblique/oblique';
+import {OB_BANNER, OB_PAMS_CONFIGURATION, ObHttpApiInterceptor, provideObliqueConfiguration} from '@oblique/oblique';
 import {provideOAuthClient} from 'angular-oauth2-oidc';
 import {TranslateMessageFormatCompiler} from 'ngx-translate-messageformat-compiler';
 import {BASE_PATH, Configuration, provideApi} from './app/api/generated';
@@ -22,6 +16,7 @@ import {AppComponent} from './app/app.component';
 import {routes} from './app/app.routes';
 import {AppConfigService} from './app/core/appconfig/app-config.service';
 import {appInitializer} from './app/core/appconfig/app-initializer.service';
+import {pamsConfiguration} from './app/core/appconfig/pams-configuration';
 import {errorHttpInterceptor} from './app/core/interceptor/error-http-interceptor';
 
 registerLocaleData(localeDECH);
@@ -44,23 +39,7 @@ const appConfig: ApplicationConfig = {
       deps: [AppConfigService],
       useFactory: (appConfigService: AppConfigService) => {
         // result is a ObIPamsConfiguration, but it is not exported from the lib, so we cannot be type safe
-        // To use the pams on localhost please refer to the readme
-        if (globalThis.location.hostname == 'localhost') {
-          return {
-            environment: appConfigService.pamsEnvironment(),
-            rootUrl: 'http://localhost:8207/'
-          };
-        } else if (appConfigService.pamsEnvironment() === ObEPamsEnvironment.DEV) {
-          return {
-            environment: appConfigService.pamsEnvironment(),
-            // hardcoded since it's just for DEV
-            rootUrl: 'https://swiyu-oauth-mock-server-d.apps.p-szb-ros-shrd-npr-01.cloud.admin.ch'
-          };
-        } else {
-          return {
-            environment: appConfigService.pamsEnvironment()
-          };
-        }
+        return pamsConfiguration(appConfigService);
       }
     },
     {provide: HTTP_INTERCEPTORS, useClass: ObHttpApiInterceptor, multi: true},

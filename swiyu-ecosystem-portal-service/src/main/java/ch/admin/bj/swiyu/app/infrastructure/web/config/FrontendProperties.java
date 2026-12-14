@@ -24,12 +24,20 @@ public record FrontendProperties(
     @NotNull EportalProperties eportal,
     @NotNull EnvironmentsProperties environments
 ) {
+    public enum PamsEnvironment {
+        DEV,
+        REF,
+        TEST,
+        ABN,
+        PROD,
+    }
+
     /**
      * Required authorization parameters needed in frontend to handle the OAuth login.
      *
-     * @param issuer The issuer's uri.
-     * @param clientId The client's id as registered with the auth server
-     * @param scope The scopes the client should request
+     * @param issuer       The issuer's uri.
+     * @param clientId     The client's id as registered with the auth server
+     * @param scope        The scopes the client should request
      * @param responseType The type of authorization flow to be used, should be 'code' for all stages
      * @param requireHttps Whether the frontend requires https (should only be false for local development)
      */
@@ -46,25 +54,19 @@ public record FrontendProperties(
      *
      * @param pamsAppId
      * @param infoContactEmail
-     * @param environment the specific PAMS environment to be used by the widget
+     * @param environment      the specific PAMS environment to be used by the widget
      */
     public record EportalProperties(
         @NotBlank String pamsAppId,
         @NotBlank String infoContactEmail,
-        @NotNull PamsEnvironment environment
+        @NotNull PamsEnvironment environment,
+        @NotNull boolean mockWidget
     ) {}
-
-    public enum PamsEnvironment {
-        DEV,
-        REF,
-        TEST,
-        ABN,
-        PROD,
-    }
 
     /**
      * Required parameters to allow switching between normal and preview environment.
-     * @param primaryBaseUrl normal environment (DEV, REF, ABN, PROD)
+     *
+     * @param primaryBaseUrl     normal environment (DEV, REF, ABN, PROD)
      * @param integrationBaseUrl preview environment (INT-ABN, INT-PROD)
      */
     public record EnvironmentsProperties(@NotBlank String primaryBaseUrl, String integrationBaseUrl) {}

@@ -10,6 +10,7 @@ import {
   FeatureToggles,
   PamsEnvironment
 } from '../../api/generated';
+import {isPamsUnavailable, resolvePamsWidgetRootUrl} from './pams-widget.util';
 
 @Injectable({
   providedIn: 'root'
@@ -63,6 +64,30 @@ export class AppConfigService {
 
   get eportalConfig(): EportalConfig | undefined {
     return this.appConfig()?.eportalConfig;
+  }
+
+  /**
+   * Whether the backend mocks the PAMS service-navigation widget API (local/DEV only);
+   * when enabled, the widget is served by the backend itself and logout is done by the frontend.
+   */
+  get mockWidget(): boolean {
+    return this.eportalConfig?.mockWidget ?? false;
+  }
+
+  /**
+   * Whether the service navigation can reach a PAMS widget API at all (see isPamsUnavailable).
+   * When false, no widget must be configured: it would only produce error notifications.
+   */
+  get pamsWidgetAvailable(): boolean {
+    return !isPamsUnavailable(this.eportalConfig?.pamsEnvironment, this.mockWidget);
+  }
+
+  /**
+   * Root URL for the service navigation: the frontend itself for the backend mock, the local PAMS
+   * proxy on localhost, undefined for the environment's default (real PAMS).
+   */
+  get pamsWidgetRootUrl(): string | undefined {
+    return resolvePamsWidgetRootUrl(globalThis.location.hostname, globalThis.location.origin, this.mockWidget);
   }
 
   get portalUrl(): string | undefined {

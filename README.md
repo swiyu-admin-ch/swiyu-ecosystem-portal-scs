@@ -30,9 +30,22 @@ and the backend (port 8501) together.
 hold team-wide configuration for a docker-compose-based mock infrastructure once that is set up. Until then it is empty
 and behaves identically to `local`.
 
+How the portal login (OIDC) and the header widget (PAMS/ePortal) interact, and what has to be configured for the
+oauth mock, the DEV keycloak, the ePortal mock and the ePortal proxy, is described in
+[docs/login-systems.md](docs/login-systems.md).
+
 ### PAMS API Proxy (for FOITT internal usage only)
 
-To use/test the service navigation in local development please use the pams API proxy.
+By default the local backend runs with `app.frontend.eportal.mock-widget: true` (see
+`application-local.yml`): the service navigation widget is then served by the backend itself
+(`EportalWidgetMockController`), always reports a logged-in user and needs no further setup.
+It does require a PAMS environment (`app.frontend.eportal.environment`, set to `REF` in
+`application-local.yml`), because the widget's timeout handling needs one.
+Logout in this mode is performed by the frontend against the configured OIDC issuer.
+
+To use/test the service navigation against the real PAMS in local development, disable the mock
+(`MOCK_WIDGET=false`, e.g. `MOCK_WIDGET=false mvn spring-boot:run -Dspring-boot.run.profiles=local`)
+and use the PAMS API proxy, which then serves the widget on `http://localhost:8207/`.
 see: https://bitbucket.bit.admin.ch/projects/EPORTAL/repos/pams-proxy/browse/readme.md?at=refs/heads/master
 
 after install you can use the following command to start your local proxy:

@@ -54,7 +54,8 @@ public class AppConfigController {
             new EportalConfigDto(
                 eportalConfig.pamsAppId(),
                 eportalConfig.infoContactEmail(),
-                toPamsEnvironmentDto(eportalConfig.environment())
+                toPamsEnvironmentDto(eportalConfig.environment()),
+                eportalConfig.mockWidget()
             ),
             new FeatureTogglesDto(featuresProperties.getEidartfe1822ProtectedVerification()),
             new EnvironmentsConfigDto(

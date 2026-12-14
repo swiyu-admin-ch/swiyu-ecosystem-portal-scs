@@ -16,5 +16,6 @@ export interface EportalConfig {
   pamsAppId: string;
   infoContactEmail: string;
   pamsEnvironment: PamsEnvironment;
+  mockWidget: boolean;
 }
 export namespace EportalConfig {}
