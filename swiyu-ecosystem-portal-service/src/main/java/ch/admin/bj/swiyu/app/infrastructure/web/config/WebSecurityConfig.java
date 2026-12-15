@@ -48,8 +48,8 @@ public class WebSecurityConfig {
      */
     private static final String[] PUBLIC_UI_ROUTES = { "/", "/index.html", "/ui/**" };
 
-    // the widget paths only exist when the ePortal widget mock is enabled (app.frontend.eportal.mock-widget);
-    // they are listed here so the service navigation can call them without authentication
+    // The widget paths belong to the ePortal widget mock. They are unauthenticated so the service navigation
+    // can use them. They only exist while the mock is enabled.
     private static final String[] PUBLIC_API = { "/api/app-config", "/api/widget/**", "/api/v2/widget/**" };
 
     private static final RequestMatcher[] PUBLIC_GET_ENDPOINTS = Stream.of(

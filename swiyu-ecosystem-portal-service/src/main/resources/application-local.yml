@@ -13,7 +13,7 @@ app:
     token-refresh-enabled: false
     banner: "Local"
     environments:
-      primary-base-url: "localhost:4501"
+      primary-base-url: "http://localhost:4501"
       integration-base-url: "https://www.google.ch"
     eportal:
       pams-app-id: 301346

@@ -76,15 +76,18 @@ Backend configuration:
 | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `app.frontend.eportal.pams-app-id` | ePortal application id (`PAMS_APP_ID`)                                                         |
 | `app.frontend.eportal.environment` | PAMS environment (`PAMS_ENVIRONMENT`: DEV/TEST/REF/ABN/PROD), required when the widget is used |
-| `app.frontend.eportal.mock-widget` | serve the widget API from the backend (`MOCK_WIDGET`, `true` in `local`)                       |
+| `app.frontend.eportal.mock-widget` | serve the widget API from the backend (`MOCK_WIDGET`, `true` in `local` and `dev`)                     |
 | `app.frontend.eportal-url`         | ePortal base URL exposed to the SPA (links to ePortal user management)                         |
+| `app.frontend.environments.primary-base-url` | public frontend URL (`ENVIRONMENT_PRIMARY_BASE_URL`); the widget mock derives its links from it, so it must be an absolute `http(s)` URL |
 
 ### The ePortal (PAMS) mock
 
 `EportalWidgetMockController` (backend, `@ConditionalOnBooleanProperty`, `@Hidden` from the API docs) answers the three
 widget GETs with a static, always-logged-in state (`Local Developer`, no applications, count 0). Its GET paths are
 permitAll in `WebSecurityConfig`; it logs a WARN at startup and must never be enabled in ABN/PROD. The logout URL it
-returns is a placeholder — with the mock the SPA performs the OIDC logout itself.
+returns is a placeholder — with the mock the SPA performs the OIDC logout itself. Its URLs are the configured
+`app.frontend.environments.primary-base-url` resolved with `/ui`, so that value must be an absolute `http(s)` URL; the
+service fails at startup otherwise.
 
 ### The ePortal proxy (PAMS proxy)
 

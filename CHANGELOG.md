@@ -5,35 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.28
+
+### Changed
+
+- Upgrade ch.admin.bit.jeap:jeap-spring-boot-parent from 42.6.1 to 42.7.0
+
 ## 2.2.27
 
 ### Added
 
-- ePortal service-navigation widget mock in the backend (`EportalWidgetMockController`, `/api/v2/widget/config`,
-  `/api/widget/state`, `/api/widget/notifications/count`, always logged in). Enabled with
-  `app.frontend.eportal.mock-widget` (`MOCK_WIDGET`), `true` in the `local` profile, `false` by default; it requires a
-  configured PAMS environment (the `local` profile sets `REF`). The mock is hidden from the public API docs and logs a
-  warning at startup
-- `mockWidget` flag in the `/api/app-config` `EportalConfig`
-- `docs/login-systems.md` describing how the portal login (OIDC), the oauth mock, the DEV keycloak, the ePortal
-  widget mock and the ePortal proxy interact and what each setup needs to be configured
+- Backend mock of the ePortal service-navigation widget, enabled with `app.frontend.eportal.mock-widget` (`MOCK_WIDGET`,
+  `true` in `local`, `false` by default) and hidden from the API docs. It answers the three widget GETs with a static,
+  always-logged-in state and logs a warning at startup
+- `mockWidget` flag in the `EportalConfig` of `/api/app-config`
+- `docs/login-systems.md` explains how the portal login (OIDC), the oauth mock, the DEV keycloak, the widget mock and
+  the ePortal proxy interact, and what each setup needs
 
 ### Changed
 
-- Service navigation configuration: where no PAMS widget API is reachable (DEV without the mock, stages without a
-  PAMS environment) the widget is no longer configured and the authentication area is hidden, instead of showing the
-  login error notifications and a disabled login button
-- On localhost without the mock the widget points at the PAMS proxy `http://localhost:8207/` again (see README);
-  with the mock it is served same-origin by the backend
+- Where no PAMS widget API is reachable (DEV without the mock, stages without a PAMS environment) the widget is no
+  longer configured and the authentication area is hidden. The login error notifications and the disabled login button
+  are gone
+- On localhost without the mock the widget points at the PAMS proxy `http://localhost:8207/`; with the mock it is
+  served same-origin by the backend
 
 ### Fixed
 
-- Logout now also ends the portal's own session: the local OIDC tokens are cleared when the user logs out. In real
-  PAMS environments the browser still navigates to the PAMS/Keycloak logout URL (→ ePortal, by design); with the
-  widget mock the frontend performs the OIDC logout itself using the discovery document's end-session endpoint
-- A failed background token refresh (`token_refresh_error`/`silent_refresh_error`) now clears the stale local session
-  and starts the login again when the refresh token is no longer valid (rejected by the IdP or session ended); transient
-  failures (offline, 5xx) keep the session
+- Logout now also clears the portal's own OIDC tokens. In real PAMS environments the browser still navigates to the
+  PAMS/Keycloak logout URL (→ ePortal, by design); with the widget mock the frontend performs the OIDC logout itself
+- A failed background token refresh now clears the stale local session and starts the login again when the refresh
+  token is no longer valid. Transient failures (offline, 5xx) keep the session
+- The ePortal widget mock derives its links from the configured base URL with `URI.resolve`; string concatenation,
+  slash stripping and the regular expression are gone
+- `app.frontend.environments.primary-base-url` is an absolute URL in the `local` and `test` profiles, and enabling the
+  mock with a value that is not absolute `http(s)` now fails at startup with a clear message
 
 ## 2.2.26
 

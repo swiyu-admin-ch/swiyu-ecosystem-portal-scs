@@ -1,108 +1,108 @@
 package ch.admin.bj.swiyu.app.infrastructure.web.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 import ch.admin.bj.swiyu.app.infrastructure.web.config.FrontendProperties;
 import java.util.Map;
+import org.assertj.core.api.InstanceOfAssertFactories;
 import org.junit.jupiter.api.Test;
 
 class EportalWidgetMockControllerTest {
 
-    private final FrontendProperties properties = new FrontendProperties(
-        "Local",
-        "https://example.ch",
-        "https://example.ch/trust",
-        "https://example.ch/identifier",
-        "https://example.ch/status",
-        "https://example.ch/auth",
-        "https://example.ch/identifier-registry",
-        "Local",
-        "#005b5b",
-        "https://eportal-local.example.ch",
-        false,
-        50,
-        new FrontendProperties.AuthProperties(
-            "https://issuer.example.ch/realms/test",
-            "bj-swiyu-ecosystem",
-            "openid profile email",
-            "code",
-            false
-        ),
-        new FrontendProperties.EportalProperties(
-            "301346",
-            "ecosystem@example.ch",
-            FrontendProperties.PamsEnvironment.REF,
-            true
-        ),
-        new FrontendProperties.EnvironmentsProperties("localhost:4501", "")
-    );
+    private static final String LOCAL_FRONTEND_URL = "http://localhost:4501/ui";
 
-    private final EportalWidgetMockController controller = new EportalWidgetMockController(properties);
+    private final EportalWidgetMockController controller = new EportalWidgetMockController(
+        propertiesWithBaseUrl("http://localhost:4501")
+    );
 
     @Test
     void config_exposesFrontendUrlsOnly() {
-        Map<String, Object> response = controller.config();
-        @SuppressWarnings("unchecked")
-        Map<String, Object> data = (Map<String, Object>) response.get("data");
+        Map<String, Object> data = dataOf(controller);
 
-        @SuppressWarnings("unchecked")
-        Map<String, Object> login = (Map<String, Object>) data.get("login");
-        assertThat(login.get("url")).isEqualTo("http://localhost:4501/ui");
-
-        @SuppressWarnings("unchecked")
-        Map<String, Object> logout = (Map<String, Object>) data.get("logout");
+        assertThat(mapOf(data, "login")).containsEntry("url", LOCAL_FRONTEND_URL);
         // never navigated to: the frontend performs the OIDC logout itself when the mock is active
-        assertThat(logout.get("url")).isEqualTo("http://localhost:4501/ui");
-
+        assertThat(mapOf(data, "logout")).containsEntry("url", LOCAL_FRONTEND_URL);
         assertThat(data).containsKeys("inboxMail", "allServices", "pollingInterval", "pollingNotificationsInterval");
     }
 
     @Test
-    void config_usesHttpsForNonLocalFrontendHosts() {
-        var controller = new EportalWidgetMockController(
-            new FrontendProperties(
-                properties.banner(),
-                properties.portalUrl(),
-                properties.trustApiUrl(),
-                properties.identifierRegistryApiUrl(),
-                properties.statusRegistryApiUrl(),
-                properties.apiGatewayAuthUrl(),
-                properties.identifierRegistryUrl(),
-                properties.productLabel(),
-                properties.productLabelColor(),
-                properties.eportalUrl(),
-                properties.tokenRefreshEnabled(),
-                properties.maxBusinessPartnerPerCustomer(),
-                properties.auth(),
-                properties.eportal(),
-                new FrontendProperties.EnvironmentsProperties("portal.example.ch", "")
-            )
+    void config_appendsFrontendPathToBaseUrl() {
+        var controllerWithPublicBaseUrl = new EportalWidgetMockController(
+            propertiesWithBaseUrl("https://portal.example.ch/")
         );
 
-        @SuppressWarnings("unchecked")
-        Map<String, Object> data = (Map<String, Object>) controller.config().get("data");
+        Map<String, Object> data = dataOf(controllerWithPublicBaseUrl);
 
-        @SuppressWarnings("unchecked")
-        Map<String, Object> login = (Map<String, Object>) data.get("login");
-        assertThat(login.get("url")).isEqualTo("https://portal.example.ch/ui");
+        assertThat(mapOf(data, "login")).containsEntry("url", "https://portal.example.ch/ui");
+    }
+
+    @Test
+    void warnAboutEnabledMock_rejectsBaseUrlThatIsNotAnAbsoluteHttpUrl() {
+        var controllerWithoutScheme = new EportalWidgetMockController(propertiesWithBaseUrl("localhost:4501"));
+
+        assertThatIllegalStateException()
+            .isThrownBy(controllerWithoutScheme::warnAboutEnabledMock)
+            .withMessageContaining("app.frontend.environments.primary-base-url");
     }
 
     @Test
     void state_reportsLoggedInUser() {
-        Map<String, Object> response = controller.state();
-        @SuppressWarnings("unchecked")
-        Map<String, Object> data = (Map<String, Object>) response.get("data");
+        Map<String, Object> data = dataOfState(controller);
 
         assertThat(data.get("loginState")).asString().contains("OK");
-        @SuppressWarnings("unchecked")
-        Map<String, Object> profile = (Map<String, Object>) data.get("profile");
-        assertThat(profile.get("fullname")).asString().isNotEmpty();
-        assertThat(data.get("favoriteApps")).asList().isEmpty();
-        assertThat(data.get("lastUsedApps")).asList().isEmpty();
+        assertThat(mapOf(data, "profile").get("fullname")).asString().isNotEmpty();
+        assertThat(data.get("favoriteApps")).asInstanceOf(InstanceOfAssertFactories.LIST).isEmpty();
+        assertThat(data.get("lastUsedApps")).asInstanceOf(InstanceOfAssertFactories.LIST).isEmpty();
     }
 
     @Test
     void notificationsCount_isZero() {
         assertThat(controller.notificationsCount()).containsEntry("data", 0);
+    }
+
+    private static Map<String, Object> dataOf(EportalWidgetMockController controller) {
+        return mapOf(controller.config(), "data");
+    }
+
+    private static Map<String, Object> dataOfState(EportalWidgetMockController controller) {
+        return mapOf(controller.state(), "data");
+    }
+
+    private static Map<String, Object> mapOf(Map<String, Object> response, String key) {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> value = (Map<String, Object>) response.get(key);
+        return value;
+    }
+
+    private static FrontendProperties propertiesWithBaseUrl(String primaryBaseUrl) {
+        return new FrontendProperties(
+            "Local",
+            "https://example.ch",
+            "https://example.ch/trust",
+            "https://example.ch/identifier",
+            "https://example.ch/status",
+            "https://example.ch/auth",
+            "https://example.ch/identifier-registry",
+            "Local",
+            "#005b5b",
+            "https://eportal-local.example.ch",
+            false,
+            50,
+            new FrontendProperties.AuthProperties(
+                "https://issuer.example.ch/realms/test",
+                "bj-swiyu-ecosystem",
+                "openid profile email",
+                "code",
+                false
+            ),
+            new FrontendProperties.EportalProperties(
+                "301346",
+                "ecosystem@example.ch",
+                FrontendProperties.PamsEnvironment.REF,
+                true
+            ),
+            new FrontendProperties.EnvironmentsProperties(primaryBaseUrl, "")
+        );
     }
 }

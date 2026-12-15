@@ -3,6 +3,7 @@ package ch.admin.bj.swiyu.app.infrastructure.web.controller;
 import ch.admin.bj.swiyu.app.infrastructure.web.config.FrontendProperties;
 import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.annotation.PostConstruct;
+import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,7 @@ class EportalWidgetMockController {
 
     @PostConstruct
     void warnAboutEnabledMock() {
+        requireAbsoluteHttpUrl(frontendProperties.environments().primaryBaseUrl());
         log.warn(
             "The ePortal service-navigation widget API is mocked (app.frontend.eportal.mock-widget=true): " +
             "every user is reported as logged in. This must only be enabled for local development or demo environments."
@@ -93,21 +95,26 @@ class EportalWidgetMockController {
     }
 
     /**
-     * The frontend URL is derived from the primary environment base URL, i.e. the public address
-     * of the frontend (e.g. {@code localhost:4501} in the local profile).
+     * The frontend URL is the public address of the frontend (app.frontend.environments.primary-base-url, e.g.
+     * {@code http://localhost:4501} in the local profile) resolved with the UI path.
      */
     private String frontendUrl() {
         var base = frontendProperties.environments().primaryBaseUrl().trim();
-        if (base.isEmpty()) {
-            return FRONTEND_PATH;
-        }
-        var withScheme = base.startsWith("http://") || base.startsWith("https://")
-            ? base
-            : (isLocalHost(base) ? "http://" : "https://") + base;
-        return withScheme.replaceAll("/+$", "") + FRONTEND_PATH;
+        return URI.create(base).resolve(FRONTEND_PATH).toString();
     }
 
-    private boolean isLocalHost(String base) {
-        return base.startsWith("localhost") || base.startsWith("127.0.0.1");
+    /**
+     * The mock only makes sense with a base URL a browser can open. Deriving the widget links from a scheme-less
+     * value would parse it as an opaque URI and silently produce a relative URL, so fail at startup instead.
+     */
+    private void requireAbsoluteHttpUrl(String value) {
+        var uri = URI.create(value.trim());
+        if (!"http".equals(uri.getScheme()) && !"https".equals(uri.getScheme())) {
+            var message =
+                "app.frontend.environments.primary-base-url must be an absolute http(s) URL while the " +
+                "widget mock is enabled (for example http://localhost:4501), but was: " +
+                value;
+            throw new IllegalStateException(message);
+        }
     }
 }

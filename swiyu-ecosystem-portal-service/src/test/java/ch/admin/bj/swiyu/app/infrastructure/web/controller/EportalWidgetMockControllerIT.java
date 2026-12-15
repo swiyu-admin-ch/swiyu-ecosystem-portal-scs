@@ -24,7 +24,7 @@ class EportalWidgetMockControllerIT {
         mockMvc
             .perform(MockMvcRequestBuilders.get("/api/v2/widget/config"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.data.logout.url").isNotEmpty())
+            .andExpect(jsonPath("$.data.logout.url").value("http://localhost:4501/ui"))
             .andExpect(jsonPath("$.data.pollingInterval").isNumber());
     }
 

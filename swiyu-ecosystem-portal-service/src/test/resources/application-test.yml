@@ -27,7 +27,7 @@ app:
       environment: REF
       pams-app-id: 301346
     environments:
-      primary-base-url: http://localhost:4501/
+      primary-base-url: http://localhost:4501
     eportal-url: "https://eportal-r.admin.ch"
   client-api:
     core-business-service-base-url: http://localhost:8200
