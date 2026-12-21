@@ -1,6 +1,6 @@
 {
   "name": "swiyu-ecosystem-portal-ui",
-  "version": "2.2.30",
+  "version": "2.2.31",
   "private": true,
   "scripts": {
     "build": "ng build --optimization true --output-hashing all --i18n-missing-translation error --i18n-duplicate-translation error",
@@ -90,6 +90,8 @@
     },
     "http-proxy-middleware": "^3.0.11",
     "msgpackr": "^2.1.4",
-    "webpack-dev-server": "6.3.0"
+    "webpack-dev-server": "6.3.0",
+    "open": "^11.0.0",
+    "websocket-driver": "^0.8.3"
   }
 }
