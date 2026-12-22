@@ -99,6 +99,7 @@ class EportalWidgetMockControllerTest {
             new FrontendProperties.EportalProperties(
                 "301346",
                 "ecosystem@example.ch",
+                "registries@example.ch",
                 FrontendProperties.PamsEnvironment.REF,
                 true
             ),

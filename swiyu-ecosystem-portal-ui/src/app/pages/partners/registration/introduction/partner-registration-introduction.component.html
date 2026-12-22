@@ -13,7 +13,10 @@
           mat-button
           obButton="secondary"
           type="button"
-          [attr.href]="'eportal_GOV_onboarding_mailTemplate' | translate"
+          [attr.href]="
+            'eportal_GOV_onboarding_mailTemplate'
+              | translate: { registriesEmail: appConfigService.registriesContactEmail }
+          "
         >
           {{ "eportal_GOV_start_btnSec" | translate }} <mat-icon svgIcon="mail" />
         </a>

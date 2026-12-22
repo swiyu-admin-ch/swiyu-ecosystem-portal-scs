@@ -11,6 +11,6 @@ import {IdentifierResponse} from './identifier-response';
 import {PageMetadata} from './page-metadata';
 
 export interface PagedModelIdentifierResponse {
-  content?: Array<IdentifierResponse>;
-  page?: PageMetadata;
+  content: Array<IdentifierResponse>;
+  page: PageMetadata;
 }

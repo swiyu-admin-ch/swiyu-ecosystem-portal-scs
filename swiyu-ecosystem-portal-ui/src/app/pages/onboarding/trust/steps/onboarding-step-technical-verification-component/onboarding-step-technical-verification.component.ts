@@ -56,6 +56,7 @@ export class OnboardingStepTechnicalVerificationComponent extends AbstractOnboar
   variantStepCompleted = signal<boolean>(false);
   readonly mailtoLink = computed(() => {
     return this.mailtoTemplateService.buildHandoverMailtoLink({
+      recipient: this.appConfig.registriesContactEmail,
       subjectKey: 'eportal_onboardingTR_development_emailTemplate_subject',
       bodyKey: 'eportal_onboardingTR_development_emailTemplate_body'
     });

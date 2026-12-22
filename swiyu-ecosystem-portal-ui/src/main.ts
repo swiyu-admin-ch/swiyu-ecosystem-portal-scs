@@ -67,7 +67,7 @@ const appConfig: ApplicationConfig = {
         ],
         applicationOperator: 'swiyu, Bruckenstrasse 50, 3005 Bern',
         contact: [
-          {email: 'swiyu@bit.admin.ch', context: 'swiyu Team'},
+          {email: 'ecosystem@swiyu.admin.ch', context: 'swiyu Team'},
           {phone: '+41 11 111 11 11'},
           {
             url: 'https://swiyu.admin.ch',

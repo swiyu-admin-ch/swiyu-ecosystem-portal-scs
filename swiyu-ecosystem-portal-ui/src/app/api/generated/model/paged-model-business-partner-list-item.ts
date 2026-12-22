@@ -11,6 +11,6 @@ import {BusinessPartnerListItem} from './business-partner-list-item';
 import {PageMetadata} from './page-metadata';
 
 export interface PagedModelBusinessPartnerListItem {
-  content?: Array<BusinessPartnerListItem>;
-  page?: PageMetadata;
+  content: Array<BusinessPartnerListItem>;
+  page: PageMetadata;
 }

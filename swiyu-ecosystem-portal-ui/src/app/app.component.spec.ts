@@ -89,7 +89,12 @@ describe('AppComponent logout handling', () => {
             },
             authConfig: () => ({issuer: 'https://idp'}),
             tokenRefreshEnabled: false,
-            eportalConfig: {pamsAppId: '301346', infoContactEmail: 'ecosystem@example.ch', pamsEnvironment: 'REF'}
+            eportalConfig: {
+              pamsAppId: '301346',
+              infoContactEmail: 'ecosystem@example.ch',
+              registriesContactEmail: 'registries@example.ch',
+              pamsEnvironment: 'REF'
+            }
           }
         },
         provideHttpClient(),

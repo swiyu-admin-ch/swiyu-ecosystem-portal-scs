@@ -4,7 +4,8 @@ import {provideHttpClient} from '@angular/common/http';
 import {provideHttpClientTesting} from '@angular/common/http/testing';
 import {MatIconTestingModule} from '@angular/material/icon/testing';
 import {provideRouter, Router} from '@angular/router';
-import {provideTranslateService} from '@ngx-translate/core';
+import {provideTranslateCompiler, provideTranslateService, TranslateService} from '@ngx-translate/core';
+import {TranslateMessageFormatCompiler} from 'ngx-translate-messageformat-compiler';
 import {of} from 'rxjs';
 import {BusinessPartnerApi, BusinessPartnerListItem, VerificationProgressStatus} from '../../api/generated';
 import {AppRoutes} from '../../app.routes';
@@ -18,7 +19,8 @@ describe('AdministrationOverviewComponent', () => {
 
   const appConfigMock = {
     featureToggles: {},
-    maxBusinessPartnerPerCustomer: 999999
+    maxBusinessPartnerPerCustomer: 999999,
+    registriesContactEmail: 'registries@example.ch'
   };
 
   const createBusinessPartnerPage = (totalElements: number) => ({
@@ -43,6 +45,7 @@ describe('AdministrationOverviewComponent', () => {
   };
 
   beforeEach(async () => {
+    appConfigMock.maxBusinessPartnerPerCustomer = 999999;
     businessPartnerApiMock.getBusinessPartners.mockReset();
     businessPartnerApiMock.hasBusinessPartners.mockReset();
     businessPartnerApiMock.getVerificationProgress.mockReset();
@@ -57,6 +60,7 @@ describe('AdministrationOverviewComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideTranslateService(),
+        provideTranslateCompiler(TranslateMessageFormatCompiler),
         {provide: AppConfigService, useValue: appConfigMock},
         {provide: BusinessPartnerApi, useValue: businessPartnerApiMock}
       ]
@@ -117,5 +121,22 @@ describe('AdministrationOverviewComponent', () => {
 
     expect(businessPartnerApiMock.getBusinessPartners).toHaveBeenCalledTimes(2);
     expect(businessPartnerApiMock.getBusinessPartners.mock.calls[1][0]).toEqual(expect.objectContaining({page: 0}));
+  }));
+
+  it('passes max partner limit and registries contact email to the limit notification', fakeAsync(() => {
+    appConfigMock.maxBusinessPartnerPerCustomer = 1;
+    const translateService = TestBed.inject(TranslateService);
+    translateService.setTranslation('en', {
+      eportal_adminOverview_notification_organizationAmountLimit_body:
+        'Limit {maxBusinessPartnerPerCustomer} contact {registriesEmail}'
+    });
+    translateService.use('en');
+    businessPartnerApiMock.hasBusinessPartners.mockReturnValue(of(true));
+    businessPartnerApiMock.getBusinessPartners.mockReturnValue(of(createBusinessPartnerPage(2)));
+
+    createComponent();
+
+    const notificationText = fixture.nativeElement.querySelector('#notificationArea p').textContent;
+    expect(notificationText).toContain('Limit 1 contact registries@example.ch');
   }));
 });

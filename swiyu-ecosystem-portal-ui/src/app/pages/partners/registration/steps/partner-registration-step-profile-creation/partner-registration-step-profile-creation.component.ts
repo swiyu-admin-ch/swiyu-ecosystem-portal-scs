@@ -96,7 +96,7 @@ export class PartnerRegistrationStepProfileCreationComponent extends AbstractOnb
   private readonly fb = inject(FormBuilder);
   private readonly translateService = inject(TranslateService);
   private readonly userProfileService = inject(UserProfileService);
-  private readonly appConfigService = inject(AppConfigService);
+  protected readonly appConfigService = inject(AppConfigService);
   private readonly document = inject<Document>(DOCUMENT);
 
   readonly firstPartnerTypeRadio = viewChild<RadioCardComponent>('firstPartnerTypeRadio');

@@ -4,10 +4,11 @@ import {TranslateService} from '@ngx-translate/core';
 
 type PrimitiveParam = string | number | boolean;
 
-const buildMailtoHandoverLink = (subject: string, body: string): string =>
-  `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const buildMailtoHandoverLink = (recipient: string, subject: string, body: string): string =>
+  `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export interface MailtoTemplateConfig {
+  recipient: string;
   subjectKey: string;
   bodyKey: string;
   extraBodyParams?: Record<string, PrimitiveParam>;
@@ -25,6 +26,6 @@ export class MailtoTemplateService {
       servicePortalUrl: this.document.location.origin,
       ...config.extraBodyParams
     });
-    return buildMailtoHandoverLink(subject, body);
+    return buildMailtoHandoverLink(config.recipient, subject, body);
   }
 }

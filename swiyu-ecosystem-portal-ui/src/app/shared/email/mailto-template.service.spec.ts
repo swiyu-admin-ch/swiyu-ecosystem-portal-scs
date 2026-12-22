@@ -41,14 +41,40 @@ describe('MailtoTemplateService', () => {
     });
 
     const result = service.buildHandoverMailtoLink({
+      recipient: 'registries@example.ch',
       subjectKey: 'subject.key',
       bodyKey: 'body.key'
     });
 
     expect(result).toBe(
-      `mailto:?subject=${encodeURIComponent('Subject with spaces')}&body=${encodeURIComponent(
+      `mailto:registries@example.ch?subject=${encodeURIComponent('Subject with spaces')}&body=${encodeURIComponent(
         `Body ${documentMock.location.href} ${documentMock.location.origin}`
       )}`
     );
+  });
+
+  it('passes extra body params to the translated body', () => {
+    translateServiceMock.instant.mockImplementation((key: string, params?: Record<string, string>) => {
+      if (key === 'subject.key') {
+        return 'Subject';
+      }
+      if (key === 'body.key') {
+        return `Body ${params?.['partnerName']}`;
+      }
+      return key;
+    });
+
+    const result = service.buildHandoverMailtoLink({
+      recipient: 'registries@example.ch',
+      subjectKey: 'subject.key',
+      bodyKey: 'body.key',
+      extraBodyParams: {partnerName: 'Example'}
+    });
+
+    expect(translateServiceMock.instant).toHaveBeenCalledWith(
+      'body.key',
+      expect.objectContaining({partnerName: 'Example'})
+    );
+    expect(result).toBe(`mailto:registries@example.ch?subject=Subject&body=${encodeURIComponent('Body Example')}`);
   });
 });

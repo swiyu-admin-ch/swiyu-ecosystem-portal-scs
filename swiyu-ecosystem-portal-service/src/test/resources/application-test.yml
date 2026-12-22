@@ -26,6 +26,8 @@ app:
     eportal:
       environment: REF
       pams-app-id: 301346
+      info-contact-email: ecosystem@swiyu.admin.ch
+      registries-contact-email: registries@swiyu.admin.ch
     environments:
       primary-base-url: http://localhost:4501
     eportal-url: "https://eportal-r.admin.ch"

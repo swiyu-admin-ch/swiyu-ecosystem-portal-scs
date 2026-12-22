@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 public record EportalConfigDto(
     @NotNull String pamsAppId,
     @NotNull String infoContactEmail,
+    @NotNull String registriesContactEmail,
     @NotNull PamsEnvironmentDto pamsEnvironment,
     @NotNull boolean mockWidget
 ) {}

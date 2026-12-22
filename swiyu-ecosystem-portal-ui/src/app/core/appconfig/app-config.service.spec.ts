@@ -48,6 +48,16 @@ describe('AppConfigService', () => {
     await service.loadAppConfig();
     expect(service.pamsWidgetRootUrl).toBe('http://localhost:8207/');
   });
+
+  it('exposes the registries contact email from the eportal config', async () => {
+    const service = TestBed.inject(AppConfigService);
+    await service.loadAppConfig();
+    expect(service.registriesContactEmail).toBe('registries@example.ch');
+  });
+
+  it('falls back to the default registries contact email without a config', () => {
+    expect(TestBed.inject(AppConfigService).registriesContactEmail).toBe('registries@swiyu.admin.ch');
+  });
 });
 
 function appConfig(overrides: {mockWidget?: boolean; pamsEnvironment?: PamsEnvironment} = {}): AppConfig {
@@ -74,6 +84,7 @@ function appConfig(overrides: {mockWidget?: boolean; pamsEnvironment?: PamsEnvir
     eportalConfig: {
       pamsAppId: '301346',
       infoContactEmail: 'ecosystem@example.ch',
+      registriesContactEmail: 'registries@example.ch',
       pamsEnvironment: overrides.pamsEnvironment ?? PamsEnvironment.Ref,
       mockWidget: overrides.mockWidget ?? true
     },

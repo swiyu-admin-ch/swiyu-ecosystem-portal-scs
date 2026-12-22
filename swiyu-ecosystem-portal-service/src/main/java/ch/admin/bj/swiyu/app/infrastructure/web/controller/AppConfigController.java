@@ -54,6 +54,7 @@ public class AppConfigController {
             new EportalConfigDto(
                 eportalConfig.pamsAppId(),
                 eportalConfig.infoContactEmail(),
+                eportalConfig.registriesContactEmail(),
                 toPamsEnvironmentDto(eportalConfig.environment()),
                 eportalConfig.mockWidget()
             ),

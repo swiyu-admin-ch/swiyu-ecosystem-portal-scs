@@ -11,6 +11,6 @@ import {PageMetadata} from './page-metadata';
 import {ProtectedVerificationSubmissionListItem} from './protected-verification-submission-list-item';
 
 export interface PagedModelProtectedVerificationSubmissionListItem {
-  content?: Array<ProtectedVerificationSubmissionListItem>;
-  page?: PageMetadata;
+  content: Array<ProtectedVerificationSubmissionListItem>;
+  page: PageMetadata;
 }

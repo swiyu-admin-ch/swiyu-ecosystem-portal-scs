@@ -54,11 +54,13 @@ public record FrontendProperties(
      *
      * @param pamsAppId
      * @param infoContactEmail
+     * @param registriesContactEmail contact address for registry questions, stage-configurable (e.g. registries-test@ on int-prod)
      * @param environment      the specific PAMS environment to be used by the widget
      */
     public record EportalProperties(
         @NotBlank String pamsAppId,
         @NotBlank String infoContactEmail,
+        @NotBlank String registriesContactEmail,
         @NotNull PamsEnvironment environment,
         @NotNull boolean mockWidget
     ) {}

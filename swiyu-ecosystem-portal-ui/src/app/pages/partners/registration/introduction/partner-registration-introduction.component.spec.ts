@@ -3,8 +3,10 @@ import {provideHttpClientTesting} from '@angular/common/http/testing';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {MatIconTestingModule} from '@angular/material/icon/testing';
 import {Router} from '@angular/router';
-import {provideTranslateService} from '@ngx-translate/core';
+import {provideTranslateCompiler, provideTranslateService, TranslateService} from '@ngx-translate/core';
+import {WINDOW} from '@oblique/oblique';
 import {provideOAuthClient} from 'angular-oauth2-oidc';
+import {TranslateMessageFormatCompiler} from 'ngx-translate-messageformat-compiler';
 import {AppRoutes} from '../../../../../app/app.routes';
 import {ProcessStepComponent} from '../../../../../app/shared/process/process-step/process-step.component';
 import {AppConfigService} from '../../../../core/appconfig/app-config.service';
@@ -16,9 +18,11 @@ describe('PartnerRegistrationIntroductionComponent', () => {
   let component: PartnerRegistrationIntroductionComponent;
   let routerNavigateMock: jest.Mock;
   let paymentEnabled = false;
+  const registriesContactEmail = 'registries@example.ch';
 
   beforeEach(async () => {
     routerNavigateMock = jest.fn();
+    paymentEnabled = false;
 
     await TestBed.configureTestingModule({
       imports: [MatIconTestingModule, PartnerRegistrationIntroductionComponent, ProcessComponent, ProcessStepComponent],
@@ -26,7 +30,9 @@ describe('PartnerRegistrationIntroductionComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideTranslateService(),
+        provideTranslateCompiler(TranslateMessageFormatCompiler),
         provideOAuthClient(),
+        {provide: WINDOW, useValue: window},
         {
           provide: Router,
           useValue: {
@@ -38,6 +44,9 @@ describe('PartnerRegistrationIntroductionComponent', () => {
           useValue: {
             get isFunctionalityPaymentEnabled() {
               return paymentEnabled;
+            },
+            get registriesContactEmail() {
+              return registriesContactEmail;
             }
           }
         }
@@ -73,5 +82,20 @@ describe('PartnerRegistrationIntroductionComponent', () => {
     component.startRegistration();
 
     expect(routerNavigateMock).toHaveBeenCalledWith(AppRoutes.baseOnboardingWizard());
+  });
+
+  it('passes the registries contact email to the governmental mailto link', () => {
+    const translateService = TestBed.inject(TranslateService);
+    translateService.setTranslation('en', {
+      eportal_GOV_onboarding_mailTemplate: 'mailto:{registriesEmail}?subject=access'
+    });
+    translateService.use('en');
+    fixture = TestBed.createComponent(PartnerRegistrationIntroductionComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    const mailtoLink: HTMLAnchorElement | null = fixture.nativeElement.querySelector('a[href^="mailto:"]');
+
+    expect(mailtoLink?.getAttribute('href')).toBe(`mailto:${registriesContactEmail}?subject=access`);
   });
 });

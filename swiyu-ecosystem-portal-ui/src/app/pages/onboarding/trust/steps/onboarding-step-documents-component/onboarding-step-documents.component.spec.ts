@@ -46,7 +46,8 @@ describe('OnboardingStepDocumentsComponent', () => {
         submittedAt: '',
         canBeDeleted: true
       }
-    ]
+    ],
+    page: {size: 50, number: 0, totalElements: 2, totalPages: 1}
   };
 
   let wizardServiceMock: {
@@ -186,7 +187,8 @@ describe('OnboardingStepDocumentsComponent', () => {
             submittedAt: '',
             canBeDeleted: true
           }
-        ]
+        ],
+        page: {size: 50, number: 0, totalElements: 2, totalPages: 1}
       };
       (documentsApi.listAllDocumentsForTrustOnboarding as jest.Mock).mockReturnValue(of(docsWithMixedDeletability));
 
@@ -322,7 +324,8 @@ describe('OnboardingStepDocumentsComponent', () => {
             submittedAt: '',
             canBeDeleted: true
           }
-        ]
+        ],
+        page: {size: 50, number: 0, totalElements: 1, totalPages: 1}
       };
       (documentsApi.listAllDocumentsForTrustOnboarding as jest.Mock).mockReturnValue(of(singleDoc));
       fixture.detectChanges();

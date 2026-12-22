@@ -30,6 +30,7 @@ app:
     eportal:
       pams-app-id: ${PAMS_APP_ID:}
       info-contact-email: ecosystem@swiyu.admin.ch
+      registries-contact-email: ${REGISTRIES_CONTACT_EMAIL:registries@swiyu.admin.ch}
       environment: ${PAMS_ENVIRONMENT:}
       mock-widget: ${MOCK_WIDGET:false}
     environments:

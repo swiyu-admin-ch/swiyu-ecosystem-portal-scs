@@ -37,7 +37,10 @@ describe('OnboardingStepDidsComponent', () => {
    */
   const initComponentWithDids = (dids: IdentifierResponse[] = availableDids): void => {
     fixture.detectChanges();
-    identifierResponse$.next({content: dids});
+    identifierResponse$.next({
+      content: dids,
+      page: {size: dids.length, number: 0, totalElements: dids.length, totalPages: 1}
+    });
     fixture.detectChanges();
   };
 

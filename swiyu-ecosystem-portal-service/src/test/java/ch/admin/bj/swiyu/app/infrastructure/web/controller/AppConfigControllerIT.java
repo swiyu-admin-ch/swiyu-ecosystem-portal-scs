@@ -36,6 +36,8 @@ class AppConfigControllerIT {
         assertThat(appConfig.banner()).isEqualTo("test");
         assertThat(appConfig.authConfig()).isNotNull();
         assertThat(appConfig.eportalConfig()).isNotNull();
+        assertThat(appConfig.eportalConfig().infoContactEmail()).isEqualTo("ecosystem@swiyu.admin.ch");
+        assertThat(appConfig.eportalConfig().registriesContactEmail()).isEqualTo("registries@swiyu.admin.ch");
         assertThat(appConfig.eportalConfig().mockWidget()).isFalse();
         assertThat(appConfig.functionalityConfig()).isNotNull();
         assertThat(appConfig.functionalityConfig().primaryEnvironmentEnabled()).isTrue();

@@ -439,7 +439,10 @@
           obButton="primary"
           data-cy="btnAllowlistEmail"
           type="button"
-          [attr.href]="'eportal_GOV_onboarding_mailTemplate' | translate"
+          [attr.href]="
+            'eportal_GOV_onboarding_mailTemplate'
+              | translate: { registriesEmail: appConfigService.registriesContactEmail }
+          "
         >
           <mat-icon svgIcon="mail" />
           {{ "eportal_GOV_profile_btnPrim" | translate }}

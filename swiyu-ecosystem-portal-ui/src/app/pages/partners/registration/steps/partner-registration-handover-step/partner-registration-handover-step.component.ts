@@ -62,6 +62,7 @@ export class PartnerRegistrationHandoverStepComponent extends AbstractOnboarding
   });
   readonly mailtoLink = computed(() => {
     return this.mailtoTemplateService.buildHandoverMailtoLink({
+      recipient: this.appConfig.registriesContactEmail,
       subjectKey: 'eportal_onboarding_development_emailTemplate_subject',
       bodyKey: 'eportal_onboarding_development_emailTemplate_body'
     });

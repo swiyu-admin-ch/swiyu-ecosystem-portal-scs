@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.0
+
+### Added
+
+- `app.frontend.eportal.registries-contact-email` (`REGISTRIES_CONTACT_EMAIL`, default `registries@swiyu.admin.ch`) makes the
+  registries contact address stage-configurable and exposes it as `eportalConfig.registriesContactEmail` in `/api/app-config`
+- `docs/login-systems.md` documents the new property
+
+### Changed
+
+- The registries contact in the onboarding mailto links and the admin overview profile-limit notice comes from the configured
+  address, so int-prod shows `registries-test@swiyu.admin.ch`
+- The handover and technical-verification mailto links now address the registries contact
+- The accessibility contact in the footer is `ecosystem@swiyu.admin.ch`
+- Regenerated the Angular API client: `EportalConfig.registriesContactEmail` is added, and the paged models and
+  `PageMetadata` fields are no longer optional
+
+### Fixed
+
+- The privacy policy and terms of use in the partner and trust onboarding link to the swiyu.admin.ch pages in the current
+  language again
+
 ## 2.2.31
 
 ### Changed

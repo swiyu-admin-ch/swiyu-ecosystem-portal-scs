@@ -75,6 +75,7 @@ Backend configuration:
 | Property                           | Meaning                                                                                        |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `app.frontend.eportal.pams-app-id` | ePortal application id (`PAMS_APP_ID`)                                                         |
+| `app.frontend.eportal.registries-contact-email` | registries contact address shown in the UI (`REGISTRIES_CONTACT_EMAIL`, default `registries@swiyu.admin.ch`, `registries-test@swiyu.admin.ch` on int-prod) |
 | `app.frontend.eportal.environment` | PAMS environment (`PAMS_ENVIRONMENT`: DEV/TEST/REF/ABN/PROD), required when the widget is used |
 | `app.frontend.eportal.mock-widget` | serve the widget API from the backend (`MOCK_WIDGET`, `true` in `local` and `dev`)                     |
 | `app.frontend.eportal-url`         | ePortal base URL exposed to the SPA (links to ePortal user management)                         |

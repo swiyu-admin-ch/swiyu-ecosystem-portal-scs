@@ -66,6 +66,10 @@ export class AppConfigService {
     return this.appConfig()?.eportalConfig;
   }
 
+  get registriesContactEmail(): string {
+    return this.eportalConfig?.registriesContactEmail ?? 'registries@swiyu.admin.ch';
+  }
+
   /**
    * Whether the backend mocks the PAMS service-navigation widget API (local/DEV only);
    * when enabled, the widget is served by the backend itself and logout is done by the frontend.

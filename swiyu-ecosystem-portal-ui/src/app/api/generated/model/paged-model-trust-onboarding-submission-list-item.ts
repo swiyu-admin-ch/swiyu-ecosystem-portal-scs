@@ -11,6 +11,6 @@ import {PageMetadata} from './page-metadata';
 import {TrustOnboardingSubmissionListItem} from './trust-onboarding-submission-list-item';
 
 export interface PagedModelTrustOnboardingSubmissionListItem {
-  content?: Array<TrustOnboardingSubmissionListItem>;
-  page?: PageMetadata;
+  content: Array<TrustOnboardingSubmissionListItem>;
+  page: PageMetadata;
 }

@@ -15,6 +15,7 @@ import {PamsEnvironment} from './pams-environment';
 export interface EportalConfig {
   pamsAppId: string;
   infoContactEmail: string;
+  registriesContactEmail: string;
   pamsEnvironment: PamsEnvironment;
   mockWidget: boolean;
 }
