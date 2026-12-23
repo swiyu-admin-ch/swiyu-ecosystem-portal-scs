@@ -53,8 +53,8 @@ jeap:
         enabled: true
   monitor:
     prometheus:
-      user: "${PROMETHEUS_USER}"
-      password: "{noop}${PROMETHEUS_PASSWORD}"
+      user: "${MONITORING_BASIC_AUTH_USERNAME}"
+      password: "{noop}${MONITORING_BASIC_AUTH_PASSWORD}"
   security:
     oauth2:
       resourceserver:

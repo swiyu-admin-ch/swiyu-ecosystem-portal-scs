@@ -9,7 +9,7 @@ import {MatError} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {ObAlertComponent, ObButtonDirective, ObMatErrorDirective, ObUnsavedChangesDirective} from '@oblique/oblique';
-import {EMPTY, filter, map, Subject, switchMap, timer} from 'rxjs';
+import {EMPTY, map, Subject, switchMap, timer} from 'rxjs';
 import {getFormErrors} from 'src/app/shared/error-summary/error-summary-configuration.helper';
 import {
   BusinessPartner,
@@ -136,9 +136,8 @@ export class OnboardingStepDocumentsComponent extends AbstractOnboardingStepComp
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         switchMap(() => this.loadDocuments()),
-        filter(response => !!response.content),
-        map(response => response.content!),
-        map(documents => documents?.filter(doc => doc.id && doc.name)) // valid only
+        map(response => response.content),
+        map(documents => documents.filter(doc => doc.id && doc.name)) // valid only
       )
       .subscribe(documents => {
         this.form.patchValue({

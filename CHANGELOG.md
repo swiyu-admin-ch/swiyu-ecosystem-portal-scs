@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.2
+
+### Fixed
+
+- Rename Grafana credentials
+
+## 2.3.1
+
+### Fixed
+
+- Remove the unnecessary non-null assertion and the redundant `content` filter in the trust onboarding documents step
+  (SonarQube `typescript:S4325`, flagged on the regenerated paged models)
+
 ## 2.3.0
 
 ### Added
