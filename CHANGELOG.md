@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.3
+
+### Changed
+
+- Upgrade ch.admin.bit.jeap:jeap-spring-boot-parent from 43.1.0 to 44.3.0
+- Move the npm overrides for undici (^7.30.4), domutils (^4.1.0) and css-select (^7.0.0) to top level and set the webpack-dev-server override to ^5.2.7
+- Add 21-day Snyk ignores for SNYK-JS-CSSSELECT-24785834, SNYK-JS-CSSSELECT-24789174 and SNYK-JS-HTTPPROXY-24788770 (no fixed version available)
+
+### Fixed
+
+- Override npm undici to ^7.30.4 to remediate SNYK-JS-UNDICI-22291102 etc (critical)
+- Override npm domutils to ^4.1.0 to remediate SNYK-JS-DOMUTILS-23745867 etc (high)
+- Override npm webpack-dev-server to ^5.2.7 to remediate SNYK-JS-WEBPACKDEVSERVER-21431002 (high)
+
+### Removed
+
+- Remove obsolete tools.jackson.core and com.fasterxml.jackson.core dependency overrides from the POM now managed by the parent
+
 ## 2.3.2
 
 ### Fixed
