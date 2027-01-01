@@ -12,8 +12,8 @@ ignore:
           webpack-merge. Reached only through the Angular build tooling
           (@angular-devkit/build-angular > webpack-merge), never shipped in the bundle.
           Track the upstream fix.
-        expires: 2027-01-05T09:00:00.000Z
-        created: 2026-12-01T09:00:00.000Z
+        expires: 2027-01-21T09:00:00.000Z
+        created: 2026-12-31T09:00:00.000Z
 
   SNYK-JS-CSSSELECT-24785834:
     - '*':

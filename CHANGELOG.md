@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.4
+
+### Changed
+
+- Upgrade ch.admin.bit.jeap:jeap-spring-boot-parent from 44.3.0 to 44.6.1
+- Renew the Snyk ignore for SNYK-JS-FLAT-22148819 in both .snyk files until 2027-01-21
+
+### Fixed
+
+- Override npm needle to ^3.5.3 (less) and ^2.9.2 (probe-image-size) to remediate SNYK-JS-NEEDLE-24922350, SNYK-JS-NEEDLE-24922351 (high) and SNYK-JS-NEEDLE-24922354 (critical)
+- Override npm serialize-javascript to ^7.1.6 to remediate SNYK-JS-SERIALIZEJAVASCRIPT-24922338 and SNYK-JS-SERIALIZEJAVASCRIPT-24922348 (high)
+- Override npm ws to ^8.23.4 to remediate SNYK-JS-WS-24922366, SNYK-JS-WS-24922369, SNYK-JS-WS-24922372 and SNYK-JS-WS-24922375 (high)
+- Override npm minimatch to ^11.0.31 to remediate SNYK-JS-MINIMATCH-24922290, SNYK-JS-MINIMATCH-24922292 and SNYK-JS-MINIMATCH-25031286 (high) and update @isaacs/nonrecursive-glob-match to 1.1.14 to remediate SNYK-JS-ISAACSNONRECURSIVEGLOBMATCH-25031287 (high)
+
 ## 2.3.3
 
 ### Changed
